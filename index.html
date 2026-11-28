@@ -197,7 +197,7 @@ a:focus-visible,.btn:focus-visible,button:focus-visible{outline:3px solid var(--
 .result .kcal small{font-size:18px;font-weight:400;color:var(--c-muted);margin-left:8px}
 .macros{list-style:none;margin:28px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 .macros li{background:var(--c-bg);border:2px solid var(--c-field);border-radius:var(--r-sm);padding:16px}
-.macros b{display:block;font-size:28px;color:var(--c-cyan);font-variant-numeric:tabular-nums}
+.macros b{display:block;white-space:nowrap;font-size:clamp(22px,6vw,28px);color:var(--c-cyan);font-variant-numeric:tabular-nums}
 .macros li:first-child b{color:var(--c-pink)}
 .macros span{font-size:15px;color:var(--c-muted)}
 .result p{margin-top:20px;font-size:15px;color:var(--c-muted)}
@@ -555,7 +555,7 @@ a:focus-visible,.btn:focus-visible,button:focus-visible{outline:3px solid var(--
     var goal=document.getElementById('goal').value;
     var exp=document.getElementById('exp').value,surplus={beginner:1.10,intermediate:1.075,advanced:1.05}[exp]||1.10;
     var kcal=Math.round((goal==='cut'?tdee*0.8:goal==='build'?tdee*surplus:goal==='maintain'?tdee:tdee*0.95)/10)*10;
-    var p=Math.round(lb*(goal==='build'?0.9:1)),fat=Math.round(kcal*0.25/9),c=Math.max(0,Math.round((kcal-p*4-fat*9)/4));
+    var cutP=(goal==='cut'||goal==='recomp'),per=cutP?1.1:1.0,lo=kg*(cutP?2.0:1.6),hi=kg*(cutP?2.6:2.2),p=Math.round(Math.min(Math.max(lb*per,lo),hi)),fat=Math.round(kcal*0.25/9),c=Math.max(0,Math.round((kcal-p*4-fat*9)/4));
     document.getElementById('r-kcal').textContent=kcal.toLocaleString();
     document.getElementById('r-p').textContent=p+' g';
     document.getElementById('r-c').textContent=c+' g';
