@@ -221,6 +221,13 @@ a:focus-visible,.btn:focus-visible,button:focus-visible{outline:3px solid var(--
 .code-row{display:flex;flex-wrap:wrap;align-items:center;gap:16px;margin:32px 0 24px}
 .code{font-weight:700;font-size:clamp(28px,3.4vw,40px);letter-spacing:.02em;color:var(--c-pink);background:var(--c-bg);border:2px dashed var(--c-pink);border-radius:var(--r-sm);padding:8px 20px}
 .disclose{margin-top:20px;font-size:15px;color:var(--c-muted)}
+.offers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0 0 20px}
+.offer{display:block;text-decoration:none;background:var(--c-bg);border:2px solid var(--c-line);border-radius:var(--r-sm);padding:14px 16px;color:var(--c-ink)}
+.offer:hover{border-color:var(--c-pink)}
+.offer b{display:block;font-size:17px}
+.offer span{display:block;font-size:14px;color:var(--c-muted);margin-top:4px}
+.offer em{font-style:normal;font-weight:700;color:var(--c-pink)}
+@media (max-width:640px){.offers{grid-template-columns:minmax(0,1fr)}}
 
 /* faq */
 .faq .wrap{max-width:860px}
@@ -267,6 +274,9 @@ a:focus-visible,.btn:focus-visible,button:focus-visible{outline:3px solid var(--
 .gp-x:focus-visible{outline:3px solid var(--c-cyan);outline-offset:2px}
 .gp-small{font-size:13px!important;margin:12px 0 0!important}
 .gp-msg{font-weight:400!important;color:var(--c-ink)!important}
+.gp .gp-eye{font-size:14px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--c-pink);margin:0 0 8px;padding-right:44px}
+.gp-bonus{margin-top:16px;padding-top:16px;border-top:2px solid var(--c-line)}
+.gp-bonus p:first-child{color:var(--c-ink)}
 @media (max-width:600px){.gp-box{grid-template-columns:minmax(0,1fr);padding:24px 20px;gap:16px}.gp-cover{display:none}}
 /* sticky mobile apply */
 .mbar{display:none}
@@ -473,6 +483,11 @@ a:focus-visible,.btn:focus-visible,button:focus-visible{outline:3px solid var(--
           <span class="code" id="code">AMTRAINING10</span>
           <button class="btn btn-line" type="button" id="copy-code">Copy code</button>
         </div>
+        <p class="lead" style="margin-top:0">New to Bucked Up? Try it first.</p>
+        <div class="offers">
+          <a class="offer" href="https://bckd.co/qjFdL8t" target="_blank" rel="sponsored noopener"><b>Free samples</b><span>3 pre-workout stick packs + a shaker. <em>Just pay shipping.</em></span></a>
+          <a class="offer" href="https://bckd.co/fGtMWXO" target="_blank" rel="sponsored noopener"><b>Fitness kit</b><span>T-shirt, shaker + 5 samples. <em>$9.99</em></span></a>
+        </div>
         <a class="btn btn-primary" href="https://bckd.co/5CGAgXw" target="_blank" rel="sponsored noopener">Shop Bucked Up</a>
         <p class="disclose">I earn a commission when you buy through my link, at no extra cost to you.</p>
       </div>
@@ -521,6 +536,7 @@ a:focus-visible,.btn:focus-visible,button:focus-visible{outline:3px solid var(--
     <button class="gp-x" type="button" aria-label="Close">&times;</button>
     <img class="gp-cover" src="img/guide-cover.jpg" width="510" height="660" alt="Cover of the free guide, Build Muscle With an Old Injury">
     <div>
+      <p class="gp-eye">Before you go, want a free guide?</p>
       <h2 id="gp-title">Build muscle with an old injury.</h2>
       <p>The 5 rules I used to rebuild after spinal fusion. Free 6-page guide, sent to your inbox.</p>
       <form id="gp-form" action="https://app.kit.com/forms/10249736/subscriptions" method="post" target="gp-frame">
@@ -530,6 +546,11 @@ a:focus-visible,.btn:focus-visible,button:focus-visible{outline:3px solid var(--
         <p class="gp-small">No spam. Unsubscribe anytime.</p>
       </form>
       <p class="gp-msg" id="gp-msg" hidden></p>
+      <div class="gp-bonus" id="gp-bonus" hidden>
+        <p><b>While you wait:</b> grab free Bucked Up pre-workout samples. 3 stick packs + a shaker, just pay shipping.</p>
+        <a class="btn btn-primary" href="https://bckd.co/qjFdL8t" target="_blank" rel="sponsored noopener">Get free samples</a>
+        <p class="gp-small">I’m a Bucked Up ambassador and earn a commission on orders.</p>
+      </div>
       <iframe name="gp-frame" title="Sign-up" hidden tabindex="-1"></iframe>
     </div>
   </div>
@@ -595,7 +616,8 @@ a:focus-visible,.btn:focus-visible,button:focus-visible{outline:3px solid var(--
   f.addEventListener('submit',function(){
     var b=f.querySelector('button');b.disabled=true;b.textContent='Sending...';
     setTimeout(function(){set('done');f.hidden=true;m.hidden=false;
-      m.textContent="You're in! Check your email and tap the button to download your guide. Not there? Check spam or Promotions.";},1200);
+      m.textContent="You're in! Check your email and tap the button to download your guide. Not there? Check spam or Promotions.";
+      var eb=g.querySelector('.gp-eye');if(eb)eb.hidden=true;document.getElementById('gp-bonus').hidden=false;},1200);
   });
 })();
 </script>
