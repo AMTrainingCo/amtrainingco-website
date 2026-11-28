@@ -429,7 +429,7 @@ a:focus-visible,.btn:focus-visible,button:focus-visible{outline:3px solid var(--
           <div class="field"><label for="weight">Weight (lb)</label><input id="weight" type="number" inputmode="decimal" min="80" max="500" placeholder="Your weight"></div>
           <div class="field"><label for="ft">Height</label><div class="hw"><input id="ft" type="number" inputmode="numeric" min="4" max="7" placeholder="Feet" aria-label="Height, feet"><input id="in" type="number" inputmode="numeric" min="0" max="11" placeholder="Inches" aria-label="Height, inches"></div></div>
           <div class="field full"><label for="activity">Activity</label><select id="activity"><option value="1.2">Sedentary (desk job, little exercise)</option><option value="1.375">Light (1 to 3 workouts a week)</option><option value="1.55" selected>Moderate (3 to 5 workouts a week)</option><option value="1.725">Heavy (6 to 7 hard workouts a week)</option></select></div>
-          <div class="field full"><label for="goal">Goal</label><select id="goal"><option value="cut">Lose fat</option><option value="recomp" selected>Build muscle and lose fat (recomp)</option><option value="build">Build muscle</option></select></div>
+          <div class="field full"><label for="goal">Goal</label><select id="goal"><option value="cut">Lose fat</option><option value="recomp" selected>Build muscle and lose fat (recomp)</option><option value="build">Build muscle</option><option value="maintain">Maintain weight</option></select></div>
           <div class="field full" id="exp-field"><label for="exp">Lifting experience</label><select id="exp"><option value="" selected>Not sure</option><option value="beginner">Beginner (under 1 year lifting)</option><option value="intermediate">Intermediate (1 to 3 years)</option><option value="advanced">Advanced (3+ years)</option></select></div>
           <button class="btn btn-primary" type="submit">Calculate my macros</button>
         </form>
@@ -554,7 +554,7 @@ a:focus-visible,.btn:focus-visible,button:focus-visible{outline:3px solid var(--
     var tdee=bmr*parseFloat(document.getElementById('activity').value);
     var goal=document.getElementById('goal').value;
     var exp=document.getElementById('exp').value,surplus={beginner:1.10,intermediate:1.075,advanced:1.05}[exp]||1.10;
-    var kcal=Math.round((goal==='cut'?tdee*0.8:goal==='build'?tdee*surplus:tdee*0.95)/10)*10;
+    var kcal=Math.round((goal==='cut'?tdee*0.8:goal==='build'?tdee*surplus:goal==='maintain'?tdee:tdee*0.95)/10)*10;
     var p=Math.round(lb*(goal==='build'?0.9:1)),fat=Math.round(kcal*0.25/9),c=Math.max(0,Math.round((kcal-p*4-fat*9)/4));
     document.getElementById('r-kcal').textContent=kcal.toLocaleString();
     document.getElementById('r-p').textContent=p+' g';
