@@ -40,6 +40,7 @@
   --c-blush:#FCEAF5;
   --c-line:#E4E9EE;
   --c-field:#9AA7B4;
+  --c-green:#0B8A5C;
   --c-ink-soft:#C9D3DC;
   --c-rule-dark:rgba(201,211,220,.25);
   --c-shade:rgba(14,26,36,.0);
@@ -183,6 +184,7 @@ a:focus-visible,.btn:focus-visible,button:focus-visible{outline:3px solid var(--
 .field{display:flex;flex-direction:column;gap:8px;min-width:0}
 .field.full{grid-column:1/-1}
 .field[hidden]{display:none}
+.field input::placeholder{color:var(--c-muted);opacity:1}
 .field label{font-size:15px;color:var(--c-ink);font-weight:500}
 .field input,.field select{font-family:var(--f-body);font-size:17px;color:var(--c-ink);background:var(--c-bg);border:2px solid var(--c-field);border-radius:var(--r-sm);min-height:52px;padding:0 16px;width:100%;transition:border-color .15s ease}
 .field input:hover,.field select:hover{border-color:var(--c-ink)}
@@ -191,7 +193,7 @@ a:focus-visible,.btn:focus-visible,button:focus-visible{outline:3px solid var(--
 .hw{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .calc button.btn{grid-column:1/-1;justify-self:start}
 .result{background:var(--c-ice);border-radius:var(--r-md);padding:32px clamp(24px,3vw,40px)}
-.result .kcal{font-weight:700;font-size:clamp(44px,5vw,64px);line-height:1;font-variant-numeric:tabular-nums}
+.result .kcal{font-weight:700;font-size:clamp(44px,5vw,64px);line-height:1;font-variant-numeric:tabular-nums;color:var(--c-green)}
 .result .kcal small{font-size:18px;font-weight:400;color:var(--c-muted);margin-left:8px}
 .macros{list-style:none;margin:28px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 .macros li{background:var(--c-bg);border:2px solid var(--c-field);border-radius:var(--r-sm);padding:16px}
@@ -423,9 +425,9 @@ a:focus-visible,.btn:focus-visible,button:focus-visible{outline:3px solid var(--
         <p class="lead">Your starting calories, protein, carbs and fat.</p>
         <form id="macro-form" novalidate>
           <div class="field"><label for="sex">Sex</label><select id="sex"><option value="m">Male</option><option value="f">Female</option></select></div>
-          <div class="field"><label for="age">Age</label><input id="age" type="number" inputmode="numeric" min="18" max="90" placeholder="35"></div>
-          <div class="field"><label for="weight">Weight (lb)</label><input id="weight" type="number" inputmode="decimal" min="80" max="500" placeholder="185"></div>
-          <div class="field"><label for="ft">Height</label><div class="hw"><input id="ft" type="number" inputmode="numeric" min="4" max="7" placeholder="5 ft" aria-label="Height, feet"><input id="in" type="number" inputmode="numeric" min="0" max="11" placeholder="10 in" aria-label="Height, inches"></div></div>
+          <div class="field"><label for="age">Age</label><input id="age" type="number" inputmode="numeric" min="18" max="90" placeholder="Your age"></div>
+          <div class="field"><label for="weight">Weight (lb)</label><input id="weight" type="number" inputmode="decimal" min="80" max="500" placeholder="Your weight"></div>
+          <div class="field"><label for="ft">Height</label><div class="hw"><input id="ft" type="number" inputmode="numeric" min="4" max="7" placeholder="Feet" aria-label="Height, feet"><input id="in" type="number" inputmode="numeric" min="0" max="11" placeholder="Inches" aria-label="Height, inches"></div></div>
           <div class="field full"><label for="activity">Activity</label><select id="activity"><option value="1.375">Lift 2 to 3 days a week</option><option value="1.55" selected>Lift 4 to 5 days a week</option><option value="1.725">Lift 6 days a week or active job</option></select></div>
           <div class="field full"><label for="goal">Goal</label><select id="goal"><option value="cut">Lose fat</option><option value="recomp" selected>Build muscle and lose fat (recomp)</option><option value="build">Build muscle</option></select></div>
           <div class="field full" id="exp-field"><label for="exp">Lifting experience</label><select id="exp"><option value="beginner">Beginner (under 1 year)</option><option value="intermediate" selected>Intermediate (1 to 3 years)</option><option value="advanced">Advanced (3+ years)</option></select></div>
@@ -433,11 +435,11 @@ a:focus-visible,.btn:focus-visible,button:focus-visible{outline:3px solid var(--
         </form>
       </div>
       <div class="result" aria-live="polite">
-        <div class="kcal"><span id="r-kcal">0</span><small>calories a day</small></div>
+        <div class="kcal"><span id="r-kcal">--</span><small>calories a day</small></div>
         <ul class="macros">
-          <li><b id="r-p">0 g</b><span>Protein</span></li>
-          <li><b id="r-c">0 g</b><span>Carbs</span></li>
-          <li><b id="r-f">0 g</b><span>Fat</span></li>
+          <li><b id="r-p">--</b><span>Protein</span></li>
+          <li><b id="r-c">--</b><span>Carbs</span></li>
+          <li><b id="r-f">--</b><span>Fat</span></li>
         </ul>
         <p id="r-note">Fill in your numbers and tap calculate.</p>
         <a class="btn btn-primary" href="https://forms.gle/NFUPkJZfpTfDT59e7">Get a plan built for you</a>
