@@ -341,6 +341,35 @@ a:focus-visible,.btn:focus-visible,button:focus-visible{outline:3px solid var(--
 .result p{margin-top:20px;font-size:15px;color:var(--c-muted)}
 .result .btn{margin-top:24px}
 
+/* lift calculator */
+.lifts{background:var(--c-ice)}
+.lifts .result{background:var(--c-bg)}
+.lt-tabs{display:inline-grid;grid-template-columns:1fr 1fr;margin-top:28px;border:2px solid var(--c-ink);border-radius:var(--r-pill);overflow:hidden}
+.lt-tabs button{font-family:var(--f-body);font-weight:700;font-size:16px;min-height:48px;padding:0 20px;border:0;background:transparent;color:var(--c-ink);cursor:pointer}
+.lt-tabs button.on{background:var(--c-ink);color:var(--c-bg)}
+.lifts form{margin-top:20px}
+.lifts .field input,.lifts .field select{background:var(--c-bg)}
+.lt-hint{font-size:14px;color:var(--c-muted);margin:0}
+.lt-hint.full{grid-column:1/-1}
+.lt-label{margin:0!important;font-size:14px!important;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--c-muted)}
+.lt-big{margin-top:8px;color:var(--c-pink)!important}
+.lt-sub{margin-top:8px!important}
+.lt-table-wrap{overflow-x:auto;margin-top:20px}
+.lt-table{width:100%;border-collapse:collapse;font-size:15px;font-variant-numeric:tabular-nums}
+.lt-table th{text-align:left;font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:var(--c-muted);font-weight:700;padding:8px 8px 8px 0;border-bottom:2px solid var(--c-line)}
+.lt-table td{padding:10px 8px 10px 0;border-bottom:1px solid var(--c-line);vertical-align:top}
+.lt-table td:nth-child(2){font-weight:700;white-space:nowrap}
+.lt-table td small{display:block;color:var(--c-muted);font-size:13px}
+.lt-plates{margin-top:12px!important;font-size:clamp(20px,2.4vw,26px)!important;font-weight:700;color:var(--c-cyan)!important}
+.lt-bar-viz{display:flex;align-items:center;gap:3px;margin-top:20px;min-height:110px}
+.lt-bar-viz .sl{width:40px;height:16px;background:var(--c-field);border-radius:3px}
+.lt-bar-viz .pl{width:16px;border-radius:4px;display:flex;align-items:flex-end;justify-content:center}
+.lt-bar-viz .rod{flex:1;max-width:120px;height:10px;background:var(--c-field);border-radius:3px}
+.lt-err{color:var(--c-pink-deep)!important;font-weight:700}
+.lt-err:empty{display:none}
+.lt-disc{font-size:13px!important}
+@media (max-width:960px){.lifts .wrap{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:640px){.lifts form{grid-template-columns:minmax(0,1fr)}.lt-tabs{display:grid}.lt-tabs button{font-size:15px;padding:0 10px}}
 /* coach */
 .coach .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:var(--gap);align-items:center}
 .coach-photo img{width:100%;aspect-ratio:6/7;object-fit:cover;border-radius:var(--r-md)}
@@ -461,6 +490,7 @@ a:focus-visible,.btn:focus-visible,button:focus-visible{outline:3px solid var(--
       <a href="#results">Results</a>
       <a href="#how">How it works</a>
       <a href="#calculator">Macro calculator</a>
+      <a href="#lift-calculator">Lift calculator</a>
       <a href="#fuel">Supplements</a>
       <a href="#faq">FAQ</a>
       <a class="btn btn-primary" href="https://forms.gle/NFUPkJZfpTfDT59e7">Apply</a>
@@ -598,6 +628,51 @@ a:focus-visible,.btn:focus-visible,button:focus-visible{outline:3px solid var(--
     </div>
   </section>
 
+  <section class="section calc lifts" id="lift-calculator">
+    <div class="wrap">
+      <div>
+        <h2 class="h2">Free lift calculator</h2>
+        <p class="lead">Estimate your one-rep max, get your working weights, and see exactly which plates to load.</p>
+        <div class="lt-tabs" role="tablist" aria-label="Lift calculator mode">
+          <button type="button" role="tab" id="lt-tab-max" aria-selected="true" aria-controls="lt-form" data-mode="max" class="on">Estimate my max</button>
+          <button type="button" role="tab" id="lt-tab-plates" aria-selected="false" aria-controls="lt-form" data-mode="plates">Plate math</button>
+        </div>
+        <form id="lt-form" novalidate>
+          <div class="field"><label for="lt-unit">Units</label><select id="lt-unit"><option value="lb" selected>lb</option><option value="kg">kg</option></select></div>
+          <div class="field" id="lt-lift-f"><label for="lt-lift">Lift (optional)</label><input id="lt-lift" type="text" maxlength="40" placeholder="Bench press"></div>
+          <div class="field" id="lt-w-f"><label for="lt-w" id="lt-w-l">Weight lifted (lb)</label><input id="lt-w" type="number" inputmode="decimal" min="1" placeholder="Weight"></div>
+          <div class="field" id="lt-r-f"><label for="lt-r">Reps done (1 to 12)</label><input id="lt-r" type="number" inputmode="numeric" min="1" max="12" placeholder="Reps"></div>
+          <div class="field full" id="lt-t-f" hidden><label for="lt-t" id="lt-t-l">Total weight on the bar (lb)</label><input id="lt-t" type="number" inputmode="decimal" min="1" placeholder="Total weight"></div>
+          <div class="field full"><label for="lt-bar">Bar weight (optional)</label><input id="lt-bar" type="number" inputmode="decimal" min="0" placeholder="45"><small class="lt-hint" id="lt-bar-h">Leave blank for a standard 45 lb bar.</small></div>
+          <p class="lt-hint full" id="lt-tip">Use a hard set where you could not do many more reps. Fewer reps gives a better estimate.</p>
+          <button class="btn btn-primary" type="submit">Calculate</button>
+        </form>
+      </div>
+      <div class="result" aria-live="polite">
+        <div id="lt-max-r">
+          <p class="lt-label" id="lt-max-l">Estimated one-rep max</p>
+          <div class="kcal lt-big"><span id="lt-orm">--</span><small id="lt-orm-u">lb</small></div>
+          <p class="lt-sub" id="lt-entered"></p>
+          <p class="lt-sub" id="lt-acc"></p>
+          <div class="lt-table-wrap"><table class="lt-table">
+            <thead><tr><th scope="col">% of max</th><th scope="col">Weight</th><th scope="col">Plates per side</th></tr></thead>
+            <tbody id="lt-rows"><tr><td colspan="3">Fill in a recent set and tap calculate.</td></tr></tbody>
+          </table></div>
+        </div>
+        <div id="lt-pl-r" hidden>
+          <p class="lt-label">Loaded weight</p>
+          <div class="kcal lt-big"><span id="lt-loaded">--</span><small id="lt-loaded-u">lb</small></div>
+          <p class="lt-plates" id="lt-ptext">Enter a total weight and tap calculate.</p>
+          <div class="lt-bar-viz" id="lt-viz" aria-hidden="true"></div>
+          <p class="lt-sub" id="lt-pnote"></p>
+        </div>
+        <p id="lt-err" class="lt-err" role="alert"></p>
+        <p class="lt-disc">These are estimates, not medical advice. Warm up first, use a spotter or safeties for heavy sets, and do not test a true one-rep max alone. If something hurts, stop and talk to a doctor or coach.</p>
+        <a class="btn btn-primary" href="https://forms.gle/NFUPkJZfpTfDT59e7">Get a program built for you</a>
+      </div>
+    </div>
+  </section>
+
   <section class="section coach">
     <div class="wrap">
       <div class="coach-photo"><img src="img/story-rods.jpg" alt="X-ray showing metal rods along Aaron's spine" loading="lazy" width="700" height="1197"></div>
@@ -726,6 +801,76 @@ a:focus-visible,.btn:focus-visible,button:focus-visible{outline:3px solid var(--
     document.getElementById('r-c').textContent=c+' g';
     document.getElementById('r-f').textContent=fat+' g';
     note.textContent='A starting point, not a prescription. Track for two weeks, then adjust. Want it built around your life and injuries?';
+  });
+})();
+(function(){
+  var f=document.getElementById('lt-form');if(!f)return;
+  // Mirrors lift_calc.py in the AM Training Co ChatGPT plugin. Keep the two in step.
+  var LB=[45,35,25,10,5,2.5],KG=[25,20,15,10,5,2.5,1.25];
+  var ROWS=[[95,'Heavy single or double'],[90,'Heavy double or triple'],[85,'3 to 5 reps (strength)'],[80,'5 to 6 reps'],[75,'6 to 8 reps (size)'],[70,'8 to 10 reps (size)'],[65,'10 to 12 reps'],[60,'12 to 15 reps (endurance)'],[50,'Warm-up or light technique work']];
+  var COL={45:'#E840B0',25:'#18B0D0',35:'#172B3A',10:'#0B8A5C',5:'#667085',2.5:'#C9D3DC',20:'#18B0D0',15:'#172B3A',1.25:'#C9D3DC'};
+  var mode='max';
+  function $(id){return document.getElementById(id)}
+  function pyRound(x){var r=Math.round(x);if(Math.abs(x%1)===0.5&&r%2!==0)r-=1;return r} // Python round(): halves go to even
+  function clean(n){n=Math.round(n*100)/100;return Number.isInteger(n)?String(n):String(n)}
+  function unit(){return $('lt-unit').value}
+  function defBar(u){return u==='lb'?45:20}
+  function roundTotal(x,u){return u==='lb'?pyRound(x):pyRound(x*2)/2}
+  function platesFor(total,u,bar){
+    if(total<bar)return{loaded:total,bar:bar,plates:[],text:'Under the bar weight',under:true};
+    var P=u==='lb'?LB:KG,step=P[P.length-1];
+    var per=(total-bar)/2;per=pyRound(per/step+1e-9)*step;
+    var loaded=bar+2*per,left=per,used=[];
+    P.forEach(function(p){var c=Math.floor((left+1e-9)/p);if(c){used.push({plate:p,count:c});left-=c*p}});
+    var text=used.length?used.map(function(x){return x.count>1?x.count+'x'+clean(x.plate):clean(x.plate)}).join(' + ')+' per side':'Bar only';
+    return{loaded:Math.round(loaded*100)/100,bar:bar,plates:used,text:text,under:false};
+  }
+  function readBar(u){var b=$('lt-bar').value.trim();if(b==='')return defBar(u);b=parseFloat(b);if(!(b>=0)||b>(u==='lb'?150:70))return null;return b}
+  function setMode(m){
+    mode=m;document.querySelectorAll('.lt-tabs button').forEach(function(b){var on=b.dataset.mode===m;b.classList.toggle('on',on);b.setAttribute('aria-selected',on)});
+    var max=m==='max';$('lt-w-f').hidden=!max;$('lt-r-f').hidden=!max;$('lt-lift-f').hidden=!max;$('lt-tip').hidden=!max;$('lt-t-f').hidden=max;
+    $('lt-max-r').hidden=!max;$('lt-pl-r').hidden=max;$('lt-err').textContent='';
+  }
+  function labels(){var u=unit();$('lt-w-l').textContent='Weight lifted ('+u+')';$('lt-t-l').textContent='Total weight on the bar ('+u+')';$('lt-bar').placeholder=defBar(u);$('lt-bar-h').textContent='Leave blank for a standard '+defBar(u)+' '+u+' bar.'}
+  document.querySelectorAll('.lt-tabs button').forEach(function(b){b.addEventListener('click',function(){setMode(b.dataset.mode)})});
+  $('lt-unit').addEventListener('change',labels);labels();
+  function viz(p,u){
+    var v=$('lt-viz');v.innerHTML='';if(p.under)return;
+    var maxP=u==='lb'?45:25,side=[];
+    p.plates.forEach(function(x){for(var i=0;i<x.count;i++)side.push(x.plate)});
+    function plate(w){var d=document.createElement('div');d.className='pl';d.style.height=(34+66*Math.sqrt(w/maxP))+'px';d.style.background=COL[w]||'#9AA7B4';d.title=w+' '+u;return d}
+    var l=document.createElement('div');l.className='sl';v.appendChild(l);
+    side.slice().reverse().forEach(function(w){v.appendChild(plate(w))});
+    var r=document.createElement('div');r.className='rod';v.appendChild(r);
+    side.forEach(function(w){v.appendChild(plate(w))});
+    var s=document.createElement('div');s.className='sl';v.appendChild(s);
+  }
+  f.addEventListener('submit',function(e){
+    e.preventDefault();var u=unit(),err=$('lt-err');err.textContent='';
+    var bar=readBar(u);if(bar===null){err.textContent='Bar weight looks off. A standard bar is 45 lb or 20 kg.';return}
+    var cap=u==='lb'?2000:900;
+    if(mode==='max'){
+      var w=parseFloat($('lt-w').value),r=Number($('lt-r').value);
+      if(!(Number.isInteger(r)&&r>=1&&r<=12)){err.textContent='Reps must be a whole number from 1 to 12. For sets above 12 the estimate is too rough.';return}
+      if(!(w>0&&w<=cap)){err.textContent='Enter the weight you lifted as a positive number.';return}
+      var orm=r===1?w:(w*(1+r/30)+w*36/(37-r))/2;
+      var lift=$('lt-lift').value.trim().slice(0,40);
+      $('lt-max-l').textContent=lift?'Estimated one-rep max · '+lift:'Estimated one-rep max';
+      $('lt-orm').textContent=clean(roundTotal(orm,u));$('lt-orm-u').textContent=u;
+      $('lt-entered').textContent='From '+clean(w)+' '+u+' x '+r+' on a '+clean(bar)+' '+u+' bar.';
+      $('lt-acc').textContent='Accuracy: '+(r<=5?'High. Sets of 1 to 5 reps give the best estimate.':r<=8?'Good. A heavier set of 3 to 5 reps would tighten the number.':'Rough. Sets of 9 to 12 reps are less accurate, so treat this as a ballpark.');
+      $('lt-rows').innerHTML=ROWS.map(function(row){var raw=orm*row[0]/100,p=platesFor(raw,u,bar),wt=p.under?roundTotal(raw,u):p.loaded;return '<tr><td>'+row[0]+'%<small>'+row[1]+'</small></td><td>'+clean(wt)+' '+u+'</td><td>'+p.text+'</td></tr>'}).join('');
+    }else{
+      var t=parseFloat($('lt-t').value);
+      if(!(t>0&&t<=cap)){err.textContent='Enter the total weight you want on the bar.';return}
+      var p=platesFor(t,u,bar);
+      $('lt-loaded').textContent=clean(p.loaded);$('lt-loaded-u').textContent=u;
+      $('lt-ptext').textContent=p.text;
+      var note='On a '+clean(bar)+' '+u+' bar.';
+      if(p.under)note='That is lighter than the bar. Use a lighter bar or dumbbells.';
+      else if(Math.abs(p.loaded-t)>1e-6)note+=' Closest weight you can load is '+clean(p.loaded)+' '+u+'. The smallest jump is '+clean(2*(u==='lb'?2.5:1.25))+' '+u+'.';
+      $('lt-pnote').textContent=note;viz(p,u);
+    }
   });
 })();
 (function(){
