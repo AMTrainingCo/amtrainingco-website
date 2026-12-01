@@ -230,6 +230,12 @@ a:focus-visible,.btn:focus-visible,button:focus-visible{outline:3px solid var(--
 .nav .btn{min-height:44px;padding:0 24px}
 
 /* hero banner */
+.story-bar{display:flex;align-items:center;gap:14px;background:#111;color:#fff;border-radius:var(--r-md);padding:14px 20px;margin-bottom:12px;text-decoration:none}
+.story-bar-k{background:var(--c-pink);color:#fff;font-weight:700;font-size:13px;letter-spacing:.06em;text-transform:uppercase;padding:5px 10px;border-radius:999px;white-space:nowrap}
+.story-bar-t{font-weight:700;font-size:16px;line-height:1.3;flex:1}
+.story-bar-go{color:var(--c-pink);font-weight:700;white-space:nowrap}
+@media (max-width:640px){.story-bar{flex-wrap:wrap;gap:8px 12px;padding:14px 16px}.story-bar-t{flex-basis:100%;order:2}.story-bar-go{order:3}}
+
 .hero{padding:clamp(16px,2vw,24px) 0 0}
 .banner{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);align-items:stretch;background:var(--c-ice);border-radius:var(--r-md);overflow:hidden}
 .banner-text{padding:clamp(32px,5vw,72px) clamp(24px,4vw,64px);align-self:center}
@@ -503,6 +509,7 @@ a:focus-visible,.btn:focus-visible,button:focus-visible{outline:3px solid var(--
 <main id="top">
   <section class="hero">
     <div class="wrap">
+      <a class="story-bar" href="about.html"><span class="story-bar-k">My story</span><span class="story-bar-t">Doctors told my family to say goodbye. Read how I got here.</span><span class="story-bar-go">Read it &rarr;</span></a>
       <div class="banner">
         <div class="banner-text">
           <h1>Build muscle. <span>Lose fat.</span> Same time.</h1>
