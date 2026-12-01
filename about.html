@@ -337,7 +337,11 @@ a:focus-visible,.btn:focus-visible,button:focus-visible{outline:3px solid var(--
 </style>
 <style>
 .art{padding:clamp(40px,6vw,80px) 0 clamp(64px,9vw,112px)}
-.art .wrap{max-width:820px}
+.art .wrap{max-width:880px}
+.art article{background:#111;color:#F2F2F2;border:1px solid #333;border-radius:var(--r-md);padding:clamp(24px,5vw,56px)}
+.art h1,.art h2{color:#fff}
+.art .byline,.art figcaption{color:#A8B0B8}
+.art hr{border-top-color:#333 !important}
 .art h1{font-size:clamp(30px,4.2vw,50px);text-transform:none}
 .art .doc-title{font-size:clamp(26px,3vw,36px)}
 .art .byline{color:var(--c-muted);font-size:15px;margin-top:10px}
@@ -370,7 +374,7 @@ a:focus-visible,.btn:focus-visible,button:focus-visible{outline:3px solid var(--
 </header>
 
 <main class="art">
-  <article class="wrap">
+  <div class="wrap"><article>
     <h1 class="doc-title">AM Training Co – Press Release Article</h1>
     <p class="byline">Dec 1, 2026 · Aaron Munoz</p>
     <hr>
@@ -398,7 +402,7 @@ a:focus-visible,.btn:focus-visible,button:focus-visible{outline:3px solid var(--
     <figure><img src="img/story-truck.jpg" alt="The truck after the rollover, roof crushed" loading="lazy" width="800" height="450"><figcaption><i>The truck Munoz was thrown from after it flipped multiple times.</i></figcaption></figure>
     <figure><img src="img/story-wakeup.jpg" alt="Aaron Munoz and Mark Gardner in the hospital, thumbs up" loading="lazy" width="800" height="1067"><figcaption><i>Munoz and Mark Gardner in the hospital, right after Munoz woke up from his coma.</i></figcaption></figure>
     <figure><img src="img/story-suit.jpg" alt="Aaron Munoz today" loading="lazy" width="800" height="1067"><figcaption><i>Aaron Munoz today, founder of AM Training Co in Yukon, Oklahoma.</i></figcaption></figure>
-  </article>
+  </article></div>
 </main>
 
 <footer class="foot">
