@@ -614,9 +614,9 @@ a:focus-visible,.btn:focus-visible,button:focus-visible{outline:3px solid var(--
         <p class="lead">Your starting calories, protein, carbs and fat.</p>
         <form id="macro-form" novalidate>
           <div class="field"><label for="sex">Sex</label><select id="sex"><option value="m">Male</option><option value="f">Female</option></select></div>
-          <div class="field"><label for="age">Age</label><input id="age" type="number" inputmode="numeric" min="18" max="90" placeholder="Your age"></div>
-          <div class="field"><label for="weight">Weight (lb)</label><input id="weight" type="number" inputmode="decimal" min="80" max="500" placeholder="Your weight"></div>
-          <div class="field"><label for="ft">Height</label><div class="hw"><input id="ft" type="number" inputmode="numeric" min="4" max="7" placeholder="Feet" aria-label="Height, feet"><input id="in" type="number" inputmode="numeric" min="0" max="11" placeholder="Inches" aria-label="Height, inches"></div></div>
+          <div class="field"><label for="age">Age</label><input id="age" type="number" enterkeyhint="next" inputmode="numeric" min="18" max="90" placeholder="Your age"></div>
+          <div class="field"><label for="weight">Weight (lb)</label><input id="weight" type="number" enterkeyhint="next" inputmode="decimal" min="80" max="500" placeholder="Your weight"></div>
+          <div class="field"><label for="ft">Height</label><div class="hw"><input id="ft" type="number" enterkeyhint="next" inputmode="numeric" min="4" max="7" placeholder="Feet" aria-label="Height, feet"><input id="in" type="number" enterkeyhint="done" inputmode="numeric" min="0" max="11" placeholder="Inches" aria-label="Height, inches"></div></div>
           <div class="field full"><label for="activity">Activity</label><select id="activity"><option value="1.2">Sedentary (desk job, little exercise)</option><option value="1.375">Light (1 to 3 workouts a week)</option><option value="1.55" selected>Moderate (3 to 5 workouts a week)</option><option value="1.725">Heavy (6 to 7 hard workouts a week)</option></select></div>
           <div class="field full"><label for="goal">Goal</label><select id="goal"><option value="cut">Lose fat</option><option value="recomp" selected>Build muscle and lose fat (recomp)</option><option value="build">Build muscle</option><option value="maintain">Maintain weight</option></select></div>
           <div class="field full" id="exp-field"><label for="exp">Lifting experience</label><select id="exp"><option value="" selected>Not sure</option><option value="beginner">Beginner (under 1 year lifting)</option><option value="intermediate">Intermediate (1 to 3 years)</option><option value="advanced">Advanced (3+ years)</option></select></div>
@@ -790,6 +790,24 @@ a:focus-visible,.btn:focus-visible,button:focus-visible{outline:3px solid var(--
 <script>
 (function(){var b=document.getElementById('copy-code');if(!b)return;b.addEventListener('click',function(){var t='AMTRAINING10';var done=function(){b.textContent='Copied';setTimeout(function(){b.textContent='Copy code'},2000)};if(navigator.clipboard){navigator.clipboard.writeText(t).then(done,function(){})}else{done()}})})();
 (function(){var m=document.querySelector('.mbar');if(!m)return;function t(){m.classList.toggle('on',window.scrollY>700)}window.addEventListener('scroll',t,{passive:true});t()})();
+(function(){
+  /* auto-advance: jump to the next box once a field is complete; only on typing, never on delete, so going back to edit works */
+  var order=['age','weight','ft','in'];
+  function done(id,val){var n=parseInt(val,10);if(isNaN(n))return false;
+    if(id==='age')return val.length>=2;
+    if(id==='weight')return val.replace('.','').length>=3;
+    if(id==='ft')return val.length>=1;
+    if(id==='in')return val.length>=2||n>=2;return false}
+  order.forEach(function(id,i){var el=document.getElementById(id);if(!el)return;
+    el.addEventListener('input',function(e){
+      if(e.inputType&&e.inputType.indexOf('delete')===0)return;
+      if(!done(id,el.value))return;
+      var nx=order[i+1]&&document.getElementById(order[i+1]);
+      if(nx){nx.focus();if(nx.select)try{nx.select()}catch(_){}}else{el.blur()}
+    });
+    el.addEventListener('keydown',function(e){if(e.key==='Enter'){var nx=order[i+1]&&document.getElementById(order[i+1]);if(nx){e.preventDefault();nx.focus()}}});
+  });
+})();
 (function(){
   var f=document.getElementById('macro-form');if(!f)return;
   function v(id){return parseFloat(document.getElementById(id).value)}
