@@ -419,7 +419,7 @@ a:focus-visible,.btn:focus-visible,button:focus-visible{outline:3px solid var(--
           <li><b id="r-c">--</b><span>Carbs</span></li>
           <li><b id="r-f">--</b><span>Fat</span></li>
         </ul>
-        <p id="r-pnote" class="pnote" hidden><b>Why is my protein high?</b> You’re eating in a calorie deficit, so your protein is set higher on purpose. It helps you keep your muscle while you lose fat.</p>
+        <p id="r-pnote" class="pnote" hidden><b>Why is my protein high?</b> <span id="r-pnote-t"></span></p>
         <p id="r-note">Fill in your numbers and tap calculate.</p>
         <a class="btn btn-primary" href="https://forms.gle/NFUPkJZfpTfDT59e7">Get a plan built for you</a>
         <noscript><p>The calculator needs JavaScript turned on.</p></noscript>
@@ -557,6 +557,7 @@ a:focus-visible,.btn:focus-visible,button:focus-visible{outline:3px solid var(--
     document.getElementById('r-c').textContent=c+' g';
     document.getElementById('r-f').textContent=fat+' g';
     document.getElementById('r-pnote').hidden=!(goal==='cut'||goal==='recomp');
+    document.getElementById('r-pnote-t').textContent=goal==='recomp'?'You’re eating a little under maintenance, so your protein is set higher on purpose. It helps you build and keep muscle while your body fat comes down.':'You’re eating in a calorie deficit, so your protein is set higher on purpose. It helps you keep your muscle while your body fat comes down.';
     note.textContent='A starting point, not a prescription. Track for two weeks, then adjust. Want it built around your life and injuries?';
   });
 })();
