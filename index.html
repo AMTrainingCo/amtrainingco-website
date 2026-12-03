@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script>(function(){var h=location.hash;if(h==='#calculator')location.replace('/macros');else if(h==='#lift-calculator')location.replace('/lifts')})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AM Training Co. | Online body recomposition coaching with Aaron Munoz</title>
 <meta name="description" content="Online body recomposition coaching from Aaron Munoz, NASM certified trainer and corrective exercise specialist. Build muscle and lose body fat, even with old injuries. No contracts.">
@@ -497,8 +498,8 @@ a:focus-visible,.btn:focus-visible,button:focus-visible{outline:3px solid var(--
       <a href="about.html">Your coach</a>
       <a href="#results">Results</a>
       <a href="#how">How it works</a>
-      <a href="#calculator">Macro calculator</a>
-      <a href="#lift-calculator">Lift calculator</a>
+      <a href="/macros">Macro calculator</a>
+      <a href="/lifts">Lift calculator</a>
       <a href="#fuel">Supplements</a>
       <a href="#faq">FAQ</a>
       <a class="btn btn-primary" href="https://forms.gle/NFUPkJZfpTfDT59e7">Apply</a>
@@ -516,7 +517,7 @@ a:focus-visible,.btn:focus-visible,button:focus-visible{outline:3px solid var(--
           <p class="lead">I coach people who were told what they can’t do, and want to build muscle anyway.</p>
           <div class="actions">
             <a class="btn btn-primary" href="https://forms.gle/NFUPkJZfpTfDT59e7">Apply for coaching</a>
-            <a class="btn btn-line" href="#calculator">Get my macros</a>
+            <a class="btn btn-line" href="/macros">Get my macros</a>
           </div>
         </div>
         <div class="banner-photo"><img src="img/hero.jpg" alt="Aaron Munoz in a white tank top and backwards cap in the gym" width="1031" height="1288"></div>
@@ -601,86 +602,13 @@ a:focus-visible,.btn:focus-visible,button:focus-visible{outline:3px solid var(--
     <div class="wrap center">
       <h2 class="h2">Don’t know where to start?</h2>
       <div class="starts">
-        <a class="start-tile" href="#calculator"><img src="img/lat.jpg" alt="" loading="lazy" width="1000" height="1250"><div class="in"><h3>Get your free macros</h3><span class="btn btn-primary">Start now</span></div></a>
+        <a class="start-tile" href="/macros"><img src="img/lat.jpg" alt="" loading="lazy" width="1000" height="1250"><div class="in"><h3>Get your free macros</h3><span class="btn btn-primary">Start now</span></div></a>
         <a class="start-tile" href="https://forms.gle/NFUPkJZfpTfDT59e7"><img src="img/hero.jpg" alt="" loading="lazy" width="1031" height="1288"><div class="in"><h3>Apply for coaching</h3><span class="btn btn-primary">Start now</span></div></a>
       </div>
     </div>
   </section>
 
-  <section class="section calc" id="calculator">
-    <div class="wrap">
-      <div>
-        <h2 class="h2">Free macro calculator</h2>
-        <p class="lead">Your starting calories, protein, carbs and fat.</p>
-        <form id="macro-form" novalidate>
-          <div class="field"><label for="sex">Sex</label><select id="sex"><option value="m">Male</option><option value="f">Female</option></select></div>
-          <div class="field"><label for="age">Age</label><input id="age" type="number" enterkeyhint="next" inputmode="numeric" min="18" max="90" placeholder="Your age"></div>
-          <div class="field"><label for="weight">Weight (lb)</label><input id="weight" type="number" enterkeyhint="next" inputmode="decimal" min="80" max="500" placeholder="Your weight"></div>
-          <div class="field"><label for="ft">Height</label><div class="hw"><input id="ft" type="number" enterkeyhint="next" inputmode="numeric" min="4" max="7" placeholder="Feet" aria-label="Height, feet"><input id="in" type="number" enterkeyhint="done" inputmode="numeric" min="0" max="11" placeholder="Inches" aria-label="Height, inches"></div></div>
-          <div class="field full"><label for="activity">Activity</label><select id="activity"><option value="1.2">Sedentary (desk job, little exercise)</option><option value="1.375">Light (1 to 3 workouts a week)</option><option value="1.55" selected>Moderate (3 to 5 workouts a week)</option><option value="1.725">Heavy (6 to 7 hard workouts a week)</option></select></div>
-          <div class="field full"><label for="goal">Goal</label><select id="goal"><option value="cut">Lose fat</option><option value="recomp" selected>Build muscle and lose fat (recomp)</option><option value="build">Build muscle</option><option value="maintain">Maintain weight</option></select></div>
-          <div class="field full" id="exp-field"><label for="exp">Lifting experience</label><select id="exp"><option value="" selected>Not sure</option><option value="beginner">Beginner (under 1 year lifting)</option><option value="intermediate">Intermediate (1 to 3 years)</option><option value="advanced">Advanced (3+ years)</option></select></div>
-          <button class="btn btn-primary" type="submit">Calculate my macros</button>
-        </form>
-      </div>
-      <div class="result" aria-live="polite">
-        <div class="kcal"><span id="r-kcal">--</span><small>calories a day</small></div>
-        <ul class="macros">
-          <li><b id="r-p">--</b><span>Protein</span></li>
-          <li><b id="r-c">--</b><span>Carbs</span></li>
-          <li><b id="r-f">--</b><span>Fat</span></li>
-        </ul>
-        <p id="r-note">Fill in your numbers and tap calculate.</p>
-        <a class="btn btn-primary" href="https://forms.gle/NFUPkJZfpTfDT59e7">Get a plan built for you</a>
-        <noscript><p>The calculator needs JavaScript turned on.</p></noscript>
-      </div>
-    </div>
-  </section>
 
-  <section class="section calc lifts" id="lift-calculator">
-    <div class="wrap">
-      <div>
-        <h2 class="h2">Free lift calculator</h2>
-        <p class="lead">Estimate your one-rep max, get your working weights, and see exactly which plates to load.</p>
-        <div class="lt-tabs" role="tablist" aria-label="Lift calculator mode">
-          <button type="button" role="tab" id="lt-tab-max" aria-selected="true" aria-controls="lt-form" data-mode="max" class="on">Estimate my max</button>
-          <button type="button" role="tab" id="lt-tab-plates" aria-selected="false" aria-controls="lt-form" data-mode="plates">Plate math</button>
-        </div>
-        <form id="lt-form" novalidate>
-          <div class="field"><label for="lt-unit">Units</label><select id="lt-unit"><option value="lb" selected>lb</option><option value="kg">kg</option></select></div>
-          <div class="field" id="lt-lift-f"><label for="lt-lift">Lift (optional)</label><input id="lt-lift" type="text" maxlength="40" placeholder="Bench press"></div>
-          <div class="field" id="lt-w-f"><label for="lt-w" id="lt-w-l">Weight lifted (lb)</label><input id="lt-w" type="number" inputmode="decimal" min="1" placeholder="Weight"></div>
-          <div class="field" id="lt-r-f"><label for="lt-r">Reps done (1 to 12)</label><input id="lt-r" type="number" inputmode="numeric" min="1" max="12" placeholder="Reps"></div>
-          <div class="field full" id="lt-t-f" hidden><label for="lt-t" id="lt-t-l">Total weight on the bar (lb)</label><input id="lt-t" type="number" inputmode="decimal" min="1" placeholder="Total weight"></div>
-          <div class="field full"><label for="lt-bar">Bar weight (optional)</label><input id="lt-bar" type="number" inputmode="decimal" min="0" placeholder="45"><small class="lt-hint" id="lt-bar-h">Leave blank for a standard 45 lb bar.</small></div>
-          <p class="lt-hint full" id="lt-tip">Use a hard set where you could not do many more reps. Fewer reps gives a better estimate.</p>
-          <button class="btn btn-primary" type="submit">Calculate</button>
-        </form>
-      </div>
-      <div class="result" aria-live="polite">
-        <div id="lt-max-r">
-          <p class="lt-label" id="lt-max-l">Estimated one-rep max</p>
-          <div class="kcal lt-big"><span id="lt-orm">--</span><small id="lt-orm-u">lb</small></div>
-          <p class="lt-sub" id="lt-entered"></p>
-          <p class="lt-sub" id="lt-acc"></p>
-          <div class="lt-table-wrap"><table class="lt-table">
-            <thead><tr><th scope="col">% of max</th><th scope="col">Weight</th><th scope="col">Plates per side</th></tr></thead>
-            <tbody id="lt-rows"><tr><td colspan="3">Fill in a recent set and tap calculate.</td></tr></tbody>
-          </table></div>
-        </div>
-        <div id="lt-pl-r" hidden>
-          <p class="lt-label">Loaded weight</p>
-          <div class="kcal lt-big"><span id="lt-loaded">--</span><small id="lt-loaded-u">lb</small></div>
-          <p class="lt-plates" id="lt-ptext">Enter a total weight and tap calculate.</p>
-          <div class="lt-bar-viz" id="lt-viz" aria-hidden="true"></div>
-          <p class="lt-sub" id="lt-pnote"></p>
-        </div>
-        <p id="lt-err" class="lt-err" role="alert"></p>
-        <p class="lt-disc">These are estimates, not medical advice. Warm up first, use a spotter or safeties for heavy sets, and do not test a true one-rep max alone. If something hurts, stop and talk to a doctor or coach.</p>
-        <a class="btn btn-primary" href="https://forms.gle/NFUPkJZfpTfDT59e7">Get a program built for you</a>
-      </div>
-    </div>
-  </section>
 
   <section class="section coach" id="coach">
     <div class="wrap">
