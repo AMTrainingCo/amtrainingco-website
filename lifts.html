@@ -347,8 +347,20 @@ a:focus-visible,.btn:focus-visible,button:focus-visible{outline:3px solid var(--
   .tile:hover,.start-tile:hover{transform:none}
 }
 </style>
+<style>
+/* calculator picker */
+.pick-sec{padding:clamp(40px,6vw,72px) 0 0}
+.pick{display:grid;grid-template-columns:1fr 1fr;max-width:520px;margin:28px auto 0;border:2px solid var(--c-ink);border-radius:var(--r-pill);overflow:hidden}
+.pick button{font-family:var(--f-body);font-weight:700;font-size:18px;min-height:56px;padding:0 16px;border:0;background:transparent;color:var(--c-ink);cursor:pointer}
+.pick button.on{background:var(--c-pink);color:#fff}
+.pick button:focus-visible{outline:3px solid var(--c-ink);outline-offset:-5px}
+.pane{padding-top:clamp(32px,5vw,56px)}
+.pane.lifts{background:none}
+.pane.lifts .result{background:var(--c-ice)}
+.pane[hidden]{display:none}
+</style>
 </head>
-<body>
+<body data-start="lifts">
 
 <div class="topbar">Now taking new online clients. <a href="https://forms.gle/NFUPkJZfpTfDT59e7">Apply here</a></div>
 
@@ -359,8 +371,7 @@ a:focus-visible,.btn:focus-visible,button:focus-visible{outline:3px solid var(--
       <a href="about.html">Your coach</a>
       <a href="/#results">Results</a>
       <a href="/#how">How it works</a>
-      <a href="/macros">Macro calculator</a>
-      <a href="/lifts">Lift calculator</a>
+      <a href="/calculators">Calculators</a>
       <a href="/#fuel">Supplements</a>
       <a href="/#faq">FAQ</a>
       <a class="btn btn-primary" href="https://forms.gle/NFUPkJZfpTfDT59e7">Apply</a>
@@ -369,10 +380,49 @@ a:focus-visible,.btn:focus-visible,button:focus-visible{outline:3px solid var(--
 </header>
 
 <main id="top">
-  <section class="section calc lifts" id="lift-calculator">
+  <section class="pick-sec">
+    <div class="wrap center">
+      <h1 class="h2">Free calculators</h1>
+      <p class="lead">Pick the one you want.</p>
+      <div class="pick" role="tablist" aria-label="Choose a calculator">
+        <button type="button" role="tab" id="pick-macros" data-pick="macros" aria-controls="calculator">Macros</button>
+        <button type="button" role="tab" id="pick-lifts" data-pick="lifts" aria-controls="lift-calculator">Lifts</button>
+      </div>
+    </div>
+  </section>
+  <section class="section calc pane" id="calculator" data-pane="macros">
     <div class="wrap">
       <div>
-        <h1 class="h2">Free lift calculator</h1>
+        <h2 class="h2">Free macro calculator</h2>
+        <p class="lead">Your starting calories, protein, carbs and fat.</p>
+        <form id="macro-form" novalidate>
+          <div class="field"><label for="sex">Sex</label><select id="sex"><option value="m">Male</option><option value="f">Female</option></select></div>
+          <div class="field"><label for="age">Age</label><input id="age" type="number" enterkeyhint="next" inputmode="numeric" min="18" max="90" placeholder="Your age"></div>
+          <div class="field"><label for="weight">Weight (lb)</label><input id="weight" type="number" enterkeyhint="next" inputmode="decimal" min="80" max="500" placeholder="Your weight"></div>
+          <div class="field"><label for="ft">Height</label><div class="hw"><input id="ft" type="number" enterkeyhint="next" inputmode="numeric" min="4" max="7" placeholder="Feet" aria-label="Height, feet"><input id="in" type="number" enterkeyhint="done" inputmode="numeric" min="0" max="11" placeholder="Inches" aria-label="Height, inches"></div></div>
+          <div class="field full"><label for="activity">Activity</label><select id="activity"><option value="1.2">Sedentary (desk job, little exercise)</option><option value="1.375">Light (1 to 3 workouts a week)</option><option value="1.55" selected>Moderate (3 to 5 workouts a week)</option><option value="1.725">Heavy (6 to 7 hard workouts a week)</option></select></div>
+          <div class="field full"><label for="goal">Goal</label><select id="goal"><option value="cut">Lose fat</option><option value="recomp" selected>Build muscle and lose fat (recomp)</option><option value="build">Build muscle</option><option value="maintain">Maintain weight</option></select></div>
+          <div class="field full" id="exp-field"><label for="exp">Lifting experience</label><select id="exp"><option value="" selected>Not sure</option><option value="beginner">Beginner (under 1 year lifting)</option><option value="intermediate">Intermediate (1 to 3 years)</option><option value="advanced">Advanced (3+ years)</option></select></div>
+          <button class="btn btn-primary" type="submit">Calculate my macros</button>
+        </form>
+      </div>
+      <div class="result" aria-live="polite">
+        <div class="kcal"><span id="r-kcal">--</span><small>calories a day</small></div>
+        <ul class="macros">
+          <li><b id="r-p">--</b><span>Protein</span></li>
+          <li><b id="r-c">--</b><span>Carbs</span></li>
+          <li><b id="r-f">--</b><span>Fat</span></li>
+        </ul>
+        <p id="r-note">Fill in your numbers and tap calculate.</p>
+        <a class="btn btn-primary" href="https://forms.gle/NFUPkJZfpTfDT59e7">Get a plan built for you</a>
+        <noscript><p>The calculator needs JavaScript turned on.</p></noscript>
+      </div>
+    </div>
+  </section>
+  <section class="section calc lifts pane" id="lift-calculator" data-pane="lifts">
+    <div class="wrap">
+      <div>
+        <h2 class="h2">Free lift calculator</h2>
         <p class="lead">Estimate your one-rep max, get your working weights, and see exactly which plates to load.</p>
         <div class="lt-tabs" role="tablist" aria-label="Lift calculator mode">
           <button type="button" role="tab" id="lt-tab-max" aria-selected="true" aria-controls="lt-form" data-mode="max" class="on">Estimate my max</button>
@@ -607,6 +657,18 @@ a:focus-visible,.btn:focus-visible,button:focus-visible{outline:3px solid var(--
       m.textContent="You're in! Check your email and tap the button to download your guide. Not there? Check spam or Promotions.";
       var eb=g.querySelector('.gp-eye');if(eb)eb.hidden=true;document.getElementById('gp-bonus').hidden=false;},1200);
   });
+})();
+</script>
+<script>
+(function(){
+  var start=document.body.getAttribute('data-start')||'macros';
+  function show(k,push){
+    document.querySelectorAll('.pane').forEach(function(p){p.hidden=p.getAttribute('data-pane')!==k});
+    document.querySelectorAll('.pick button').forEach(function(b){var on=b.getAttribute('data-pick')===k;b.classList.toggle('on',on);b.setAttribute('aria-selected',on)});
+    if(push&&history.replaceState){try{history.replaceState(null,'','/'+k)}catch(e){}}
+  }
+  document.querySelectorAll('.pick button').forEach(function(b){b.addEventListener('click',function(){show(b.getAttribute('data-pick'),true)})});
+  show(start,false);
 })();
 </script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "fcaa627dafe848449b7de14ce2cb7494"}'></script><!-- End Cloudflare Web Analytics -->
