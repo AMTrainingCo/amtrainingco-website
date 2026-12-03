@@ -349,6 +349,8 @@ a:focus-visible,.btn:focus-visible,button:focus-visible{outline:3px solid var(--
 </style>
 <style>
 /* calculator picker */
+.field.flash{animation:flash 1.2s ease}@keyframes flash{0%,40%{background:var(--c-ice);box-shadow:0 0 0 10px var(--c-ice)}100%{background:transparent;box-shadow:0 0 0 10px transparent}}@media (prefers-reduced-motion:reduce){.field.flash{animation:none}}
+
 .pick-sec{padding:clamp(40px,6vw,72px) 0 0}
 .pick{display:grid;grid-template-columns:1fr 1fr;max-width:520px;margin:28px auto 0;border:2px solid var(--c-ink);border-radius:var(--r-pill);overflow:hidden}
 .pick button{font-family:var(--f-body);font-weight:700;font-size:18px;min-height:56px;padding:0 16px;border:0;background:transparent;color:var(--c-ink);cursor:pointer}
@@ -397,12 +399,12 @@ a:focus-visible,.btn:focus-visible,button:focus-visible{outline:3px solid var(--
         <p class="lead">Your starting calories, protein, carbs and fat.</p>
         <form id="macro-form" novalidate>
           <div class="field"><label for="sex">Sex</label><select id="sex"><option value="m">Male</option><option value="f">Female</option></select></div>
-          <div class="field"><label for="age">Age</label><input id="age" type="number" enterkeyhint="next" inputmode="numeric" min="18" max="90" placeholder="Your age"></div>
-          <div class="field"><label for="weight">Weight (lb)</label><input id="weight" type="number" enterkeyhint="next" inputmode="decimal" min="80" max="500" placeholder="Your weight"></div>
-          <div class="field"><label for="ft">Height</label><div class="hw"><input id="ft" type="number" enterkeyhint="next" inputmode="numeric" min="4" max="7" placeholder="Feet" aria-label="Height, feet"><input id="in" type="number" enterkeyhint="done" inputmode="numeric" min="0" max="11" placeholder="Inches" aria-label="Height, inches"></div></div>
-          <div class="field full"><label for="activity">Activity</label><select id="activity"><option value="1.2">Sedentary (desk job, little exercise)</option><option value="1.375">Light (1 to 3 workouts a week)</option><option value="1.55" selected>Moderate (3 to 5 workouts a week)</option><option value="1.725">Heavy (6 to 7 hard workouts a week)</option></select></div>
-          <div class="field full"><label for="goal">Goal</label><select id="goal"><option value="cut">Lose fat</option><option value="recomp" selected>Build muscle and lose fat (recomp)</option><option value="build">Build muscle</option><option value="maintain">Maintain weight</option></select></div>
-          <div class="field full" id="exp-field"><label for="exp">Lifting experience</label><select id="exp"><option value="" selected>Not sure</option><option value="beginner">Beginner (under 1 year lifting)</option><option value="intermediate">Intermediate (1 to 3 years)</option><option value="advanced">Advanced (3+ years)</option></select></div>
+          <div class="field"><label for="age">Age</label><input id="age" type="number" enterkeyhint="next" inputmode="numeric" min="18" max="90" placeholder="Your age"><small class="lt-hint">You must be 18 or older.</small></div>
+          <div class="field"><label for="weight">Weight (lb)</label><input id="weight" type="number" enterkeyhint="next" inputmode="decimal" min="80" max="500" placeholder="Your weight"><small class="lt-hint">Your weight today, in pounds.</small></div>
+          <div class="field"><label for="ft">Height</label><div class="hw"><input id="ft" type="number" enterkeyhint="next" inputmode="numeric" min="4" max="7" placeholder="Feet" aria-label="Height, feet"><input id="in" type="number" enterkeyhint="done" inputmode="numeric" min="0" max="11" placeholder="Inches" aria-label="Height, inches"></div><small class="lt-hint">Example: 5 feet, 7 inches.</small></div>
+          <div class="field full"><label for="activity">Activity</label><select id="activity"><option value="1.2">Sedentary (desk job, little exercise)</option><option value="1.375">Light (1 to 3 workouts a week)</option><option value="1.55" selected>Moderate (3 to 5 workouts a week)</option><option value="1.725">Heavy (6 to 7 hard workouts a week)</option></select><small class="lt-hint">Pick what a normal week looks like for you. If you’re between two, pick the lower one.</small></div>
+          <div class="field full"><label for="goal">Goal</label><select id="goal"><option value="cut">Lose fat</option><option value="recomp" selected>Build muscle and lose fat (recomp)</option><option value="build">Build muscle</option><option value="maintain">Maintain weight</option></select><small class="lt-hint">Recomp means building muscle and losing fat at the same time. If you pick Build muscle, you’ll get one more question about your lifting experience.</small></div>
+          <div class="field full" id="exp-field"><label for="exp">Lifting experience</label><select id="exp"><option value="" selected>Not sure</option><option value="beginner">Beginner (under 1 year lifting)</option><option value="intermediate">Intermediate (1 to 3 years)</option><option value="advanced">Advanced (3+ years)</option></select><small class="lt-hint">Count the time you’ve lifted weights on a steady schedule. If you’re not sure, leave it on Not sure.</small></div>
           <button class="btn btn-primary" type="submit">Calculate my macros</button>
         </form>
       </div>
@@ -533,7 +535,7 @@ a:focus-visible,.btn:focus-visible,button:focus-visible{outline:3px solid var(--
   var f=document.getElementById('macro-form');if(!f)return;
   function v(id){return parseFloat(document.getElementById(id).value)}
   var gs=document.getElementById('goal'),ef=document.getElementById('exp-field');
-  function sx(){ef.hidden=gs.value!=='build'}gs.addEventListener('change',sx);sx();
+  function sx(){var was=ef.hidden;ef.hidden=gs.value!=='build';if(was&&!ef.hidden){ef.classList.remove('flash');void ef.offsetWidth;ef.classList.add('flash')}}gs.addEventListener('change',sx);sx();
   f.addEventListener('submit',function(e){
     e.preventDefault();
     var age=v('age'),lb=v('weight'),ft=v('ft'),inch=v('in')||0,note=document.getElementById('r-note');
