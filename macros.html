@@ -349,6 +349,17 @@ a:focus-visible,.btn:focus-visible,button:focus-visible{outline:3px solid var(--
 </style>
 <style>
 /* calculator picker */
+.sources{grid-column:1/-1;border-top:1px solid var(--c-line);padding-top:20px;margin-top:8px}
+.sources summary{cursor:pointer;font-weight:700;font-size:17px;color:var(--c-ink);min-height:44px;display:flex;align-items:center;gap:8px;list-style:none}
+.sources summary::-webkit-details-marker{display:none}
+.sources summary::before{content:"+";display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--c-ice);color:var(--c-ink);font-size:20px;line-height:1}
+.sources[open] summary::before{content:"\2212"}
+.src-body{font-size:15px;line-height:1.6;color:var(--c-muted);max-width:75ch}
+.src-body ul{padding-left:20px;margin:12px 0}
+.src-body li{margin-bottom:10px}
+.src-body b{color:var(--c-ink)}
+.src-body a{color:var(--c-pink-deep);font-weight:600;white-space:nowrap}
+
 .pnote{font-size:15px;line-height:1.5;color:var(--c-ink);background:var(--c-bg);border-left:4px solid var(--c-pink);border-radius:8px;padding:12px 14px;margin:20px 0 0}
 .pnote b{display:block;margin-bottom:2px}
 .pnote[hidden]{display:none}
@@ -407,8 +418,8 @@ a:focus-visible,.btn:focus-visible,button:focus-visible{outline:3px solid var(--
           <div class="field"><label for="weight">Weight (lb)</label><input id="weight" type="number" enterkeyhint="next" inputmode="decimal" min="80" max="500" placeholder="Your weight"><small class="lt-hint">Your weight today, in pounds.</small></div>
           <div class="field"><label for="ft">Height</label><div class="hw"><input id="ft" type="number" enterkeyhint="next" inputmode="numeric" min="4" max="7" placeholder="Feet" aria-label="Height, feet"><input id="in" type="number" enterkeyhint="done" inputmode="numeric" min="0" max="11" placeholder="Inches" aria-label="Height, inches"></div><small class="lt-hint">Example: 5 feet, 7 inches.</small></div>
           <div class="field full"><label for="activity">Activity</label><select id="activity"><option value="1.2">Sedentary (desk job, little exercise)</option><option value="1.375">Light (1 to 3 workouts a week)</option><option value="1.55" selected>Moderate (3 to 5 workouts a week)</option><option value="1.725">Heavy (6 to 7 hard workouts a week)</option></select><small class="lt-hint">Pick what a normal week looks like for you. If you’re between two, pick the lower one.</small></div>
-          <div class="field full"><label for="goal">Goal</label><select id="goal"><option value="cut">Lose fat</option><option value="recomp" selected>Build muscle and lose fat (recomp)</option><option value="build">Build muscle</option><option value="maintain">Maintain weight</option></select><small class="lt-hint">Recomp means building muscle and losing fat at the same time. If you pick Build muscle, you’ll get one more question about your lifting experience.</small></div>
-          <div class="field full" id="exp-field"><label for="exp">Lifting experience</label><select id="exp"><option value="" selected>Not sure</option><option value="beginner">Beginner (under 1 year lifting)</option><option value="intermediate">Intermediate (1 to 3 years)</option><option value="advanced">Advanced (3+ years)</option></select><small class="lt-hint">Count the time you’ve lifted weights on a steady schedule. If you’re not sure, leave it on Not sure.</small></div>
+          <div class="field full"><label for="goal">Goal</label><select id="goal"><option value="cut">Lose fat</option><option value="recomp" selected>Build muscle and lose fat (recomp)</option><option value="build">Build muscle</option><option value="maintain">Maintain weight</option></select><small class="lt-hint">Recomp means building muscle and losing fat at the same time. If you pick Recomp or Build muscle, you’ll get one more question about your lifting experience.</small></div>
+          <div class="field full" id="exp-field"><label for="exp">Lifting experience</label><select id="exp"><option value="" selected>Not sure</option><option value="beginner">Beginner (under 1 year lifting)</option><option value="intermediate">Intermediate (1 to 3 years)</option><option value="advanced">Advanced (3+ years)</option></select><small class="lt-hint">Count the time you’ve lifted weights on a steady schedule. Coming back after a long break? Pick Beginner. If you’re not sure, leave it on Not sure.</small></div>
           <button class="btn btn-primary" type="submit">Calculate my macros</button>
         </form>
       </div>
@@ -424,6 +435,21 @@ a:focus-visible,.btn:focus-visible,button:focus-visible{outline:3px solid var(--
         <a class="btn btn-primary" href="https://forms.gle/NFUPkJZfpTfDT59e7">Get a plan built for you</a>
         <noscript><p>The calculator needs JavaScript turned on.</p></noscript>
       </div>
+      <details class="sources">
+        <summary>Where these numbers come from</summary>
+        <div class="src-body">
+          <p>This calculator uses published research to give you a starting point. The exact percentages are my coaching choices based on these studies, not numbers taken straight from one study.</p>
+          <ul>
+            <li><b>Calories:</b> Your resting burn uses the Mifflin-St Jeor equation, which was tested on 498 healthy adults. It’s then multiplied by a standard activity factor for how often you train. <a href="https://pubmed.ncbi.nlm.nih.gov/2305711/" target="_blank" rel="noopener">Mifflin et al., 1990</a></li>
+            <li><b>Protein for building muscle:</b> A review of 49 studies found muscle gains leveled off around 1.6 g of protein per kg of body weight a day. That’s why Build muscle and Maintain use 1.6 to 2.2 g/kg. <a href="https://pubmed.ncbi.nlm.nih.gov/28698222/" target="_blank" rel="noopener">Morton et al., 2018</a></li>
+            <li><b>Higher protein when eating less:</b> Research on lifters in a calorie deficit found they need more protein to keep their muscle. That’s why Lose fat and Recomp use 2.0 to 2.6 g/kg. <a href="https://pubmed.ncbi.nlm.nih.gov/24092765/" target="_blank" rel="noopener">Helms et al., 2014</a></li>
+            <li><b>Recomp:</b> Building muscle and losing fat at the same time has been shown in trained lifters, not just beginners. <a href="https://doi.org/10.1519/SSC.0000000000000584" target="_blank" rel="noopener">Barakat et al., 2020</a> A review found a deficit of about 500 calories a day stopped muscle gains, so Recomp stays well under that: 10% under maintenance for beginners, 5% for intermediate and 2% for advanced lifters, who have less room to build muscle. <a href="https://pubmed.ncbi.nlm.nih.gov/34623696/" target="_blank" rel="noopener">Murphy and Koehler, 2021</a></li>
+            <li><b>Build muscle:</b> A review of off-season nutrition suggests eating about 10 to 20% over maintenance, with more experienced lifters staying on the lower end. That’s why the surplus is 10%, 7.5% or 5% based on your experience. <a href="https://pubmed.ncbi.nlm.nih.gov/31247944/" target="_blank" rel="noopener">Iraki et al., 2019</a></li>
+            <li><b>Fat and carbs:</b> Fat is set at 25% of your calories, inside the usual healthy range of 20 to 35%. Carbs fill in the rest.</li>
+          </ul>
+          <p>These are estimates. Track for two weeks and adjust based on how your weight, energy and gym performance respond.</p>
+        </div>
+      </details>
     </div>
   </section>
   <section class="section calc lifts pane" id="lift-calculator" data-pane="lifts">
@@ -540,7 +566,7 @@ a:focus-visible,.btn:focus-visible,button:focus-visible{outline:3px solid var(--
   var f=document.getElementById('macro-form');if(!f)return;
   function v(id){return parseFloat(document.getElementById(id).value)}
   var gs=document.getElementById('goal'),ef=document.getElementById('exp-field');
-  function sx(){var was=ef.hidden;ef.hidden=gs.value!=='build';if(was&&!ef.hidden){ef.classList.remove('flash');void ef.offsetWidth;ef.classList.add('flash')}}gs.addEventListener('change',sx);sx();
+  function sx(){var was=ef.hidden;ef.hidden=!(gs.value==='build'||gs.value==='recomp');if(was&&!ef.hidden){ef.classList.remove('flash');void ef.offsetWidth;ef.classList.add('flash')}}gs.addEventListener('change',sx);sx();
   f.addEventListener('submit',function(e){
     e.preventDefault();
     var age=v('age'),lb=v('weight'),ft=v('ft'),inch=v('in')||0,note=document.getElementById('r-note');
@@ -550,7 +576,7 @@ a:focus-visible,.btn:focus-visible,button:focus-visible{outline:3px solid var(--
     var tdee=bmr*parseFloat(document.getElementById('activity').value);
     var goal=document.getElementById('goal').value;
     var exp=document.getElementById('exp').value,surplus={beginner:1.10,intermediate:1.075,advanced:1.05}[exp]||1.10;
-    var kcal=Math.round((goal==='cut'?tdee*0.8:goal==='build'?tdee*surplus:goal==='maintain'?tdee:tdee*0.95)/10)*10;
+    var kcal=Math.round((goal==='cut'?tdee*0.8:goal==='build'?tdee*surplus:goal==='maintain'?tdee:tdee*({intermediate:0.95,advanced:0.98}[exp]||0.90))/10)*10;
     var cutP=(goal==='cut'||goal==='recomp'),per=cutP?1.1:1.0,lo=kg*(cutP?2.0:1.6),hi=kg*(cutP?2.6:2.2),p=Math.round(Math.min(Math.max(lb*per,lo),hi)),fat=Math.round(kcal*0.25/9),c=Math.max(0,Math.round((kcal-p*4-fat*9)/4));
     document.getElementById('r-kcal').textContent=kcal.toLocaleString();
     document.getElementById('r-p').textContent=p+' g';
