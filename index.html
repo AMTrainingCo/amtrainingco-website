@@ -240,6 +240,9 @@ a:focus-visible,.btn:focus-visible,button:focus-visible{outline:3px solid var(--
 .nav-links a:not(.btn){text-decoration:none;font-size:15px;font-weight:700;color:var(--c-ink)}
 .nav-links a:not(.btn):hover{color:var(--c-pink)}
 .nav .btn{min-height:44px;padding:0 24px}
+.nav .btn-guide{background:var(--c-bg);color:var(--c-ink);border-color:var(--c-cyan)}.nav .btn-guide:hover{background:var(--c-ice)}
+@media (max-width:600px){.nav-links{gap:10px}.nav .btn{padding:0 16px;font-size:16px}}
+
 
 /* hero banner */
 .story-bar{display:flex;align-items:center;gap:14px;background:#111;color:#fff;border-radius:var(--r-md);padding:14px 20px;margin-bottom:12px;text-decoration:none}
@@ -515,6 +518,7 @@ a:focus-visible,.btn:focus-visible,button:focus-visible{outline:3px solid var(--
       <a href="/calculators">Calculators</a>
       <a href="#fuel">Supplements</a>
       <a href="#faq">FAQ</a>
+      <a class="btn btn-guide" href="?guide=1">Free guide</a>
       <a class="btn btn-primary" href="https://forms.gle/NFUPkJZfpTfDT59e7">Apply</a>
     </nav>
   </div>
@@ -865,6 +869,13 @@ a:focus-visible,.btn:focus-visible,button:focus-visible{outline:3px solid var(--
   document.addEventListener('mouseout',function(e){if(ready&&!e.relatedTarget&&e.clientY<=0)open()});
   var touch=window.matchMedia('(hover:none)').matches;
   if(touch){
+    /* Exit intent on phones: 1) Back button  2) quick flick up toward the address bar */
+    var armed=false;
+    setTimeout(function(){try{history.pushState({amgp:1},'');armed=true;}catch(e){}},3000);
+    window.addEventListener('popstate',function(){
+      if(!armed)return;armed=false;
+      if(!shown){open();}else{history.back();}
+    });
     var t0=Date.now(),maxY=0,lastY=0,lastT=0,upFrom=null,upT=0;
     window.addEventListener('scroll',function(){
       var h=document.documentElement,y=h.scrollTop,now=Date.now(),max=h.scrollHeight-h.clientHeight;
@@ -872,7 +883,7 @@ a:focus-visible,.btn:focus-visible,button:focus-visible{outline:3px solid var(--
       if(y<lastY){ if(upFrom===null||now-lastT>250){upFrom=lastY;upT=now;} }
       else upFrom=null;
       lastY=y;lastT=now;
-      if(upFrom!==null&&now-t0>20000&&max>0&&maxY/max>=0.4&&upFrom-y>600&&now-upT<1200)open();
+      if(upFrom!==null&&now-t0>8000&&max>0&&maxY/max>=0.25&&upFrom-y>400&&now-upT<1000)open();
     },{passive:true});
   }
   var f=document.getElementById('gp-form'),m=document.getElementById('gp-msg');
