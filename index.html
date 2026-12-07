@@ -170,6 +170,8 @@
 <link rel="icon" href="favicon.ico" sizes="48x48">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="icon" type="image/png" sizes="512x512" href="favicon-512.png">
+<link rel="preload" href="fonts/Poppins-Regular.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="fonts/Poppins-Bold.ttf" as="font" type="font/ttf" crossorigin>
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="theme-color" content="#FFFFFF">
 <style>
@@ -228,6 +230,8 @@ section[id]{scroll-margin-top:80px}
 .btn-primary:active{transform:translateY(1px)}
 .btn-line{background:transparent;color:var(--c-ink);border-color:var(--c-ink)}
 .btn-line:hover{background:var(--c-ink);color:var(--c-bg)}
+.skip{position:absolute;left:12px;top:-100px;z-index:200;background:var(--c-ink);color:#fff;padding:10px 18px;border-radius:var(--r-pill);font-weight:700;text-decoration:none}
+.skip:focus{top:12px}
 a:focus-visible,.btn:focus-visible,button:focus-visible{outline:3px solid var(--c-cyan);outline-offset:3px;transition:none}
 
 /* top bar + nav */
@@ -516,6 +520,7 @@ a:focus-visible,.btn:focus-visible,button:focus-visible{outline:3px solid var(--
 </style>
 </head>
 <body>
+<a class="skip" href="#top">Skip to content</a>
 
 <div class="topbar">Now taking new online clients. <a href="https://forms.gle/NFUPkJZfpTfDT59e7">Apply here</a></div>
 
@@ -899,9 +904,9 @@ a:focus-visible,.btn:focus-visible,button:focus-visible{outline:3px solid var(--
   }
   var f=document.getElementById('gp-form'),m=document.getElementById('gp-msg');
   f.addEventListener('submit',function(){
-    var b=f.querySelector('button');b.disabled=true;b.textContent='Sending...';
+    var b=f.querySelector('button');b.disabled=true;b.setAttribute('aria-busy','true');
     setTimeout(function(){set('done');f.hidden=true;m.hidden=false;
-      m.textContent="You're in! Check your email and tap the button to download your guide. Not there? Check spam or Promotions.";
+      m.textContent="You’re in! Check your email and tap the button to download your guide. Not there? Check spam or Promotions.";
       var eb=g.querySelector('.gp-eye');if(eb)eb.hidden=true;document.getElementById('gp-bonus').hidden=false;},1200);
   });
 })();
