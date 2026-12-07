@@ -216,11 +216,6 @@ p{margin:0}
 a{color:inherit}
 .wrap{max-width:var(--wrap);margin:0 auto;padding:0 clamp(16px,4vw,48px)}
 .section{padding:clamp(64px,9vw,112px) 0}
-/* layered depth carried below the hero: a faint glow behind each light section */
-.section{position:relative;isolation:isolate}
-.section:not(.results)::before{content:"";position:absolute;z-index:-1;pointer-events:none;width:560px;height:560px;right:-200px;top:-120px;border-radius:50%;background:radial-gradient(circle,rgba(24,176,208,.14),rgba(24,176,208,0) 68%);filter:blur(16px)}
-.section:nth-of-type(even):not(.results)::before{left:-220px;right:auto}
-@media (max-width:760px){.section:not(.results)::before{width:340px;height:340px}}
 section[id]{scroll-margin-top:80px}
 .h2{font-size:clamp(32px,4.4vw,56px)}
 .lead{font-weight:300;font-size:clamp(18px,1.6vw,21px);color:var(--c-muted);max-width:40ch;text-wrap:pretty}
@@ -293,13 +288,8 @@ a:focus-visible,.btn:focus-visible,button:focus-visible{outline:3px solid var(--
 
 /* results band */
 .results{background:linear-gradient(180deg,var(--c-bg) 0,var(--c-black) 80px,var(--c-black) calc(100% - 140px),var(--c-bg) 100%);color:var(--c-bg);position:relative;isolation:isolate}
-/* layered depth: cyan glow behind the dark band and a lifted card layer */
-.results::before,.results::after{content:"";position:absolute;z-index:-1;pointer-events:none;border-radius:50%;filter:blur(20px)}
-.results::before{width:700px;height:700px;left:-260px;top:-240px;background:radial-gradient(circle,rgba(24,176,208,.22),rgba(24,176,208,0) 66%)}
-.results::after{width:640px;height:640px;right:-240px;bottom:-260px;background:radial-gradient(circle,rgba(24,176,208,.16),rgba(24,176,208,0) 66%)}
 .cards{position:relative}
 .card{box-shadow:0 28px 60px -24px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.06)}
-@media (max-width:760px){.results::before{width:420px;height:420px}.results::after{display:none}}
 .results h2{color:var(--c-bg)}
 .results .lead{color:var(--c-ink-soft);margin-top:16px}
 .big{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:32px}
