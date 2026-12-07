@@ -502,18 +502,6 @@ a:focus-visible,.btn:focus-visible,button:focus-visible{outline:3px solid var(--
   .btn,.tile,.start-tile,.faq summary::after,.mbar{transition:none}
   .tile:hover,.start-tile:hover{transform:none}
 }
-/* before / after illustration */
-.ba-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--gap);margin-top:32px}
-.ba-card{margin:0;border-radius:var(--r-md);padding:clamp(24px,3vw,40px);min-height:260px;display:flex;flex-direction:column;gap:16px}
-.ba-card figcaption{font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--c-muted)}
-.ba-plain{background:#F2F2F2;border:1px dashed var(--c-field)}
-.ba-plain .ba-h{font-family:var(--f-body);font-weight:400;font-size:clamp(26px,3vw,36px);line-height:1.3;color:#444;text-transform:none}
-.ba-plain .ba-s{font-family:var(--f-body);font-weight:400;font-size:17px;color:#555}
-.ba-after{background:var(--c-ice)}
-.ba-after .ba-h{font-family:var(--f-head);font-weight:700;color:var(--c-ink);font-size:clamp(32px,4vw,52px);line-height:1;text-transform:uppercase}
-.ba-after .ba-h span{color:var(--c-pink);display:block}
-.ba-after .ba-s{font-weight:300;font-size:clamp(18px,1.6vw,21px);color:var(--c-muted);text-wrap:pretty}
-@media (max-width:760px){.ba-grid{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
@@ -557,17 +545,6 @@ a:focus-visible,.btn:focus-visible,button:focus-visible{outline:3px solid var(--
         <li><b>Monthly reviews</b><span>All your data, plus a plan</span></li>
         <li><b>NASM certified</b><span>Trainer, CES and nutrition coach</span></li>
       </ul>
-    </div>
-  </section>
-
-  <section class="section ba" aria-labelledby="ba-title">
-    <div class="wrap">
-      <h2 class="h2" id="ba-title">Same coach. Same headline. Better design.</h2>
-      <p class="lead">Left: the same words with no design work. Right: the version you see above. Illustration only.</p>
-      <div class="ba-grid">
-        <figure class="ba-card ba-plain"><figcaption>Before: no design</figcaption><p class="ba-h">Build muscle. Lose fat. Same time.</p><p class="ba-s">I coach people who were told what they can’t do, and want to build muscle anyway.</p></figure>
-        <figure class="ba-card ba-after"><figcaption>After: the homepage</figcaption><p class="ba-h">Build muscle. <span>Lose fat.</span> Same time.</p><p class="ba-s">I coach people who were told what they can’t do, and want to build muscle anyway.</p></figure>
-      </div>
     </div>
   </section>
 
