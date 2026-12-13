@@ -226,7 +226,7 @@ a:focus-visible,.btn:focus-visible,button:focus-visible{outline:3px solid var(--
 .lifts .field input,.lifts .field select{background:var(--c-bg)}
 .lt-hint{font-size:14px;color:var(--c-muted);margin:0}
 .lt-hint.full{grid-column:1/-1}
-.lt-label{margin:0!important;font-size:14px!important;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--c-muted)}
+.lt-label{display:block;margin:0!important;font-size:14px!important;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--c-muted)}
 .lt-big{margin-top:8px;color:var(--c-pink)!important}
 .lt-sub{margin-top:8px!important}
 .lt-table-wrap{overflow-x:auto;margin-top:20px}
@@ -516,7 +516,7 @@ a:focus-visible,.btn:focus-visible,button:focus-visible{outline:3px solid var(--
       </div>
       <div class="result" aria-live="polite">
         <div id="lt-max-r">
-          <p class="lt-label" id="lt-max-l">Estimated one-rep max</p>
+          <span class="lt-label" id="lt-max-l" style="display:block">Estimated one-rep max</span>
           <div class="kcal lt-big"><span id="lt-orm">--</span><small id="lt-orm-u">lb</small></div>
           <p class="lt-sub" id="lt-entered"></p>
           <p class="lt-sub" id="lt-acc"></p>
@@ -526,7 +526,7 @@ a:focus-visible,.btn:focus-visible,button:focus-visible{outline:3px solid var(--
           </table></div>
         </div>
         <div id="lt-pl-r" hidden>
-          <p class="lt-label">Loaded weight</p>
+          <span class="lt-label" style="display:block">Loaded weight</span>
           <div class="kcal lt-big"><span id="lt-loaded">--</span><small id="lt-loaded-u">lb</small></div>
           <p class="lt-plates" id="lt-ptext">Enter a total weight and tap calculate.</p>
           <div class="lt-bar-viz" id="lt-viz" aria-hidden="true"></div>
