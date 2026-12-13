@@ -309,7 +309,7 @@ a:focus-visible,.btn:focus-visible,button:focus-visible{outline:3px solid var(--
 .cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:48px}
 .card{background:var(--c-bg);color:var(--c-ink);border-radius:var(--r-md);padding:28px;display:flex;flex-direction:column;container-type:inline-size}
 .card .who{font-size:15px;color:var(--c-muted)}
-.card .bf{font-weight:700;font-size:clamp(24px,13.5cqi,44px);white-space:nowrap;line-height:1.1;margin-top:12px;font-variant-numeric:tabular-nums}
+.card .bf{font-weight:700;font-size:clamp(24px,13.5cqi,44px);white-space:nowrap;line-height:1.1;margin:12px 0 1em;font-variant-numeric:tabular-nums}
 .card .bf span{font-weight:300;font-size:.5em;color:var(--c-muted)}
 .card .sub{font-size:15px;color:var(--c-muted);margin-bottom:20px}
 .card ul{list-style:none;margin:auto 0 0;padding:16px 0 0;border-top:1px solid var(--c-line);display:flex;gap:24px}
@@ -614,9 +614,9 @@ a:focus-visible,.btn:focus-visible,button:focus-visible{outline:3px solid var(--
         <div><h4 class="stat">18.1%</h4><span>body fat for one client, down from 28.7%</span></div>
       </div>
       <div class="cards">
-        <article class="card"><p class="who">Man, 40s, 18 months</p><p class="bf">28.7% <span>to</span> 18.1%</p><p class="sub">body fat</p><ul><li><b>−25 lb</b> fat</li><li><b class="up">+5.1 lb</b> muscle</li></ul></article>
-        <article class="card"><p class="who">Woman, 30s, 16 months</p><p class="bf">45.2% <span>to</span> 36.7%</p><p class="sub">body fat</p><ul><li><b>−21.7 lb</b> fat</li><li><b class="up">+2.6 lb</b> muscle</li></ul></article>
-        <article class="card"><p class="who">Man, 20s, 4 months</p><p class="bf">27.5% <span>to</span> 24.5%</p><p class="sub">body fat</p><ul><li><b>−7.6 lb</b> fat</li><li><b class="up">+2.9 lb</b> muscle</li></ul></article>
+        <article class="card"><p class="who">Man, 40s, 18 months</p><h4 class="bf">28.7% <span>to</span> 18.1%</h4><p class="sub">body fat</p><ul><li><b>−25 lb</b> fat</li><li><b class="up">+5.1 lb</b> muscle</li></ul></article>
+        <article class="card"><p class="who">Woman, 30s, 16 months</p><h4 class="bf">45.2% <span>to</span> 36.7%</h4><p class="sub">body fat</p><ul><li><b>−21.7 lb</b> fat</li><li><b class="up">+2.6 lb</b> muscle</li></ul></article>
+        <article class="card"><p class="who">Man, 20s, 4 months</p><h4 class="bf">27.5% <span>to</span> 24.5%</h4><p class="sub">body fat</p><ul><li><b>−7.6 lb</b> fat</li><li><b class="up">+2.9 lb</b> muscle</li></ul></article>
       </div>
       <table class="proof" aria-label="InBody results from six clients">
         <thead><tr><th scope="col">Client</th><th scope="col">Time</th><th scope="col">Body fat</th><th scope="col">Fat</th><th scope="col">Muscle</th></tr></thead>
