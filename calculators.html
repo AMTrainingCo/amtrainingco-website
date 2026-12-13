@@ -626,7 +626,7 @@ a:focus-visible,.btn:focus-visible,button:focus-visible{outline:3px solid var(--
     var goal=document.getElementById('goal').value;
     var exp=document.getElementById('exp').value,surplus={beginner:1.10,intermediate:1.075,advanced:1.05}[exp]||1.10;
     var kcal=Math.round((goal==='cut'?tdee*0.8:goal==='build'?tdee*surplus:goal==='maintain'?tdee:tdee*({intermediate:0.95,advanced:0.98}[exp]||0.90))/10)*10;
-    var cutP=(goal==='cut'||goal==='recomp'),per=cutP?1.1:1.0,lo=kg*(cutP?2.0:1.6),hi=kg*(cutP?2.6:2.2),p=Math.round(Math.min(Math.max((bf===null?lb:lb*(1-bf/100))*per,lo),hi)),fat=Math.round(kcal*0.25/9),c=Math.max(0,Math.round((kcal-p*4-fat*9)/4));
+    var cutP=(goal==='cut'||goal==='recomp'),per=cutP?1.1:1.0,ref=(bf===null?kg:kg*(1-bf/100)),lo=ref*(cutP?2.0:1.6),hi=ref*(cutP?2.6:2.2),p=Math.round(Math.min(Math.max((bf===null?lb:lb*(1-bf/100))*per,lo),hi)),fat=Math.round(kcal*0.25/9),c=Math.max(0,Math.round((kcal-p*4-fat*9)/4));
     document.getElementById('r-kcal').textContent=kcal.toLocaleString();
     document.getElementById('r-p').textContent=p+' g';
     document.getElementById('r-c').textContent=c+' g';
