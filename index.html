@@ -303,8 +303,8 @@ a:focus-visible,.btn:focus-visible,button:focus-visible{outline:3px solid var(--
 .results .lead{color:var(--c-ink-soft);margin-top:16px}
 .big{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:32px}
 .big div{border-top:2px solid var(--c-pink);padding-top:16px}
-.big b{display:block;font-size:clamp(48px,6vw,84px);line-height:1;color:#0B7A93;font-variant-numeric:tabular-nums}
-.big div:first-child b{color:var(--c-pink)}
+.big .stat{margin:0;display:block;font-size:clamp(48px,6vw,84px);line-height:1;color:#0B7A93;font-variant-numeric:tabular-nums}
+.big div:first-child .stat{color:var(--c-pink)}
 .big span{display:block;margin-top:12px;font-size:16px;color:var(--c-ink-soft);max-width:26ch}
 .cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:48px}
 .card{background:var(--c-bg);color:var(--c-ink);border-radius:var(--r-md);padding:28px;display:flex;flex-direction:column;container-type:inline-size}
@@ -320,7 +320,7 @@ a:focus-visible,.btn:focus-visible,button:focus-visible{outline:3px solid var(--
 .scan-head{color:var(--c-bg);font-size:clamp(26px,3vw,36px);margin-top:96px}
 .feature img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:var(--r-md)}
 .feature-flip img{order:2}
-.feature-num{font-variant-numeric:tabular-nums;font-weight:600;font-size:clamp(48px,6vw,84px);line-height:1;color:var(--c-pink)}
+.feature-num{margin:0;font-variant-numeric:tabular-nums;font-weight:600;font-size:clamp(48px,6vw,84px);line-height:1;color:var(--c-pink)}
 .feature-flip .feature-num{color:#0B7A93}
 .feature-solo{margin-top:48px;padding:32px 0 8px;border-top:1px solid var(--c-rule-dark)}
 .feature-solo blockquote{margin:28px 0 0;padding:0}
@@ -589,7 +589,7 @@ a:focus-visible,.btn:focus-visible,button:focus-visible{outline:3px solid var(--
       <div class="feature">
         <img src="img/client-1.webp" alt="Amanda before and after: about 300 lb at the start, 102.8 lb lighter a year later" loading="lazy" width="1000" height="1000">
         <div class="feature-text">
-          <p class="feature-num">102.8 lb down</p>
+          <h3 class="feature-num">102.8 lb down</h3>
           <p class="feature-sub">Amanda, in one year</p>
           <blockquote><p>“Working with my personal trainer Aaron has been a game changer. He’s helped me with form, technique, training plans, accountability, and motivation. And he’s celebrated every single win with me, big or small.”</p></blockquote>
         </div>
@@ -597,21 +597,21 @@ a:focus-visible,.btn:focus-visible,button:focus-visible{outline:3px solid var(--
       <div class="feature feature-flip">
         <img src="img/client-2.webp" alt="Tom before and after: leaner and more muscular" loading="lazy" width="1000" height="1000">
         <div class="feature-text">
-          <p class="feature-num">30 lb down</p>
+          <h3 class="feature-num">30 lb down</h3>
           <p class="feature-sub">Tom, client for 1 year</p>
           <blockquote><p>“I’m down 30 pounds and increased muscle mass, strength and confidence. Highly recommend.”</p></blockquote>
         </div>
       </div>
       <div class="feature-solo">
-        <p class="feature-num">50 lb down</p>
+        <h3 class="feature-num">50 lb down</h3>
         <p class="feature-sub">Bethany, AM Training Co client</p>
         <blockquote><p>“50 pounds down and still dropping!”</p></blockquote>
       </div>
       <h3 class="scan-head">InBody scan results</h3>
       <div class="big">
-        <div><b>105 lb</b><span>of body fat lost by 6 clients</span></div>
-        <div><b>4 of 6</b><span>added muscle while losing fat</span></div>
-        <div><b>18.1%</b><span>body fat for one client, down from 28.7%</span></div>
+        <div><h4 class="stat">105 lb</h4><span>of body fat lost by 6 clients</span></div>
+        <div><h4 class="stat">4 of 6</h4><span>added muscle while losing fat</span></div>
+        <div><h4 class="stat">18.1%</h4><span>body fat for one client, down from 28.7%</span></div>
       </div>
       <div class="cards">
         <article class="card"><p class="who">Man, 40s, 18 months</p><p class="bf">28.7% <span>to</span> 18.1%</p><p class="sub">body fat</p><ul><li><b>−25 lb</b> fat</li><li><b class="up">+5.1 lb</b> muscle</li></ul></article>
