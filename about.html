@@ -342,6 +342,12 @@ a:focus-visible,.btn:focus-visible,button:focus-visible{outline:3px solid var(--
   .btn,.tile,.start-tile,.faq summary::after,.mbar{transition:none}
   .tile:hover,.start-tile:hover{transform:none}
 }
+.talk-video{width:min(100%,300px);margin:28px auto;position:relative;border-radius:var(--r-md);overflow:hidden;background:#0A141C;aspect-ratio:9/16}
+.talk-video video{width:100%;height:100%;display:block;object-fit:cover}
+.talk-video button{position:absolute;inset:0;width:100%;border:0;background:rgba(10,20,28,.12);cursor:pointer;display:grid;place-items:center}
+.talk-video button span{width:76px;height:76px;border-radius:50%;background:var(--c-pink);display:grid;place-items:center;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.talk-video button span::after{content:"";border-left:24px solid #fff;border-top:15px solid transparent;border-bottom:15px solid transparent;margin-left:7px}
+.talk-video button[hidden]{display:none}
 </style>
 <style>
 .art{padding:clamp(40px,6vw,80px) 0 clamp(64px,9vw,112px)}
