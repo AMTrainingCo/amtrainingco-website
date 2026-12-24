@@ -322,7 +322,7 @@ a:focus-visible,.btn:focus-visible,button:focus-visible{outline:3px solid var(--
 .feature img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:var(--r-md)}
 .feature-flip img{order:2}
 .feature-num{margin:0;font-variant-numeric:tabular-nums;font-weight:600;font-size:clamp(48px,6vw,84px);line-height:1;color:var(--c-pink)}
-.feature-flip .feature-num{color:#0B7A93}
+.feature-flip .feature-num{color:var(--c-cyan)}
 .feature-solo{margin-top:48px;padding:32px 0 8px;border-top:1px solid var(--c-rule-dark)}
 .feature-solo blockquote{margin:28px 0 0;padding:0}
 .feature-solo blockquote p{font-size:clamp(19px,1.8vw,24px);font-weight:300;line-height:1.5;color:var(--c-bg)}
@@ -510,9 +510,10 @@ a:focus-visible,.btn:focus-visible,button:focus-visible{outline:3px solid var(--
 }
 @media (max-width:640px){
   .tiles,.starts,.steps,.big,.cards,.calc form{grid-template-columns:minmax(0,1fr)}
-  .tiles{grid-auto-flow:column;grid-auto-columns:42%;grid-template-columns:none;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}
-  .tile{scroll-snap-align:start}
-  .tile .bar{position:relative}
+  .tiles{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+  .tile .bar{position:relative;padding:12px 8px 14px}
+  .tile h3{font-size:clamp(13px,3.7vw,20px);line-height:1.15}
+  .tile p{font-size:clamp(12px,3.3vw,15px);line-height:1.35}
   .proof th:nth-child(2),.proof td:nth-child(2){display:none}
   .proof{font-size:clamp(12.5px,3.6vw,15px)}
   .proof th{font-size:13px;padding:0 4px 10px}
