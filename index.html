@@ -581,6 +581,16 @@ a:focus-visible,.btn:focus-visible,button:focus-visible{outline:3px solid var(--
 .results-note{font-size:13px;line-height:1.5;color:var(--c-ink-soft);margin-top:20px;max-width:70ch}
 @media (prefers-reduced-motion:reduce){.spine{height:auto}.spine-stage{position:relative}}
 .intro .hero h1{visibility:hidden}
+@media (max-width:640px){
+.feature{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:14px;align-items:start;margin-top:32px}
+.feature img{aspect-ratio:1/1}
+.feature-flip img{order:0}
+.feature-num{font-size:clamp(30px,8.5vw,36px)}
+.feature-sub{margin-top:6px;font-size:14px}
+.feature-win{margin-top:10px;font-size:15px;line-height:1.35}
+.feature blockquote{margin:12px 0 0}
+.feature blockquote p{font-size:15px;line-height:1.4}
+}
 </style>
 <script>if(matchMedia('(prefers-reduced-motion:no-preference)').matches){document.documentElement.classList.add('intro');setTimeout(function(){document.documentElement.classList.remove('intro')},1500)}</script>
 <script defer src="/js/gsap.min.js"></script>
