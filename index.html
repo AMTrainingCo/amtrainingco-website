@@ -524,7 +524,23 @@ a:focus-visible,.btn:focus-visible,button:focus-visible{outline:3px solid var(--
   .btn,.tile,.start-tile,.faq summary::after,.mbar{transition:none}
   .tile:hover,.start-tile:hover{transform:none}
 }
+.spine{height:260vh;position:relative;color:#fff;background:#0E1A24}
+.spine-stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:radial-gradient(60vmax 50vmax at 74% 22%,rgba(24,176,208,.5),transparent 70%),radial-gradient(50vmax 46vmax at 18% 84%,rgba(232,64,176,.3),transparent 70%),#0A141C}
+.spine-title{position:absolute;inset:0;margin:0;display:grid;grid-template-columns:1fr 1fr;column-gap:19vw;align-items:center;font-size:10.5vw;line-height:.9;letter-spacing:-.02em;white-space:nowrap;color:#fff}
+.spine-title span{display:block}.spine-title span:first-child{text-align:right}
+.spine-title i{font-style:normal;display:block}.spine-title i::after{content:" "}
+.spine-stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.spine-note{position:absolute;left:clamp(20px,4vw,56px);bottom:clamp(28px,5vh,56px);margin:0;font-weight:700;font-size:clamp(17px,1.5vw,22px);line-height:1.35;color:#EAF8FC}
+.spine.no3d{height:auto}.spine.no3d .spine-stage{position:relative;height:60vh}.spine.no3d canvas{display:none}
+@media (max-aspect-ratio:4/5){.spine{height:230vh}.spine-title{display:block;top:19%;left:20px;font-size:17.5vw;line-height:.95}.spine-title span:first-child{text-align:left}.spine-note{bottom:112px}}
+@media (prefers-reduced-motion:reduce){.spine{height:auto}.spine-stage{position:relative}}
+.intro .hero h1{visibility:hidden}
 </style>
+<script>if(matchMedia('(prefers-reduced-motion:no-preference)').matches){document.documentElement.classList.add('intro');setTimeout(function(){document.documentElement.classList.remove('intro')},1500)}</script>
+<script defer src="/js/gsap.min.js"></script>
+<script defer src="/js/ScrollTrigger.min.js"></script>
+<script defer src="/js/SplitText.min.js"></script>
+<script defer src="/js/motion.js"></script>
 </head>
 <body>
 <a class="skip" href="#top">Skip to content</a>
@@ -656,6 +672,14 @@ a:focus-visible,.btn:focus-visible,button:focus-visible{outline:3px solid var(--
   </section>
 
 
+
+  <section class="spine" id="spine">
+    <div class="spine-stage">
+      <h2 class="spine-title" aria-label="Rods in my spine."><span data-word aria-hidden="true"><i>Rods</i><i>in my</i></span><span data-word aria-hidden="true">spine.</span></h2>
+      <canvas role="img" aria-label="3D model of a spine with two rods, metal plates and 14 screws, based on Aaron's X-rays"></canvas>
+      <p class="spine-note" data-word>2 rods. 14 screws.<br>Still lifting.</p>
+    </div>
+  </section>
 
   <section class="section coach" id="coach">
     <div class="wrap">
@@ -939,6 +963,11 @@ a:focus-visible,.btn:focus-visible,button:focus-visible{outline:3px solid var(--
     if(type)window.dataLayer.push({event:'site_click',click_type:type,click_text:(a.textContent||'').trim().slice(0,60),click_section:(a.closest('section')||{}).id||''});
   });
 })();
+</script>
+<script>
+/* Load the 3D spine only when the visitor starts scrolling toward it */
+(function(){var s=document.getElementById('spine');if(!s||!('IntersectionObserver' in window)){if(s)s.classList.add('no3d');return}
+var o=new IntersectionObserver(function(e){if(!e[0].isIntersecting)return;o.disconnect();import('/js/spine.min.js').catch(function(){s.classList.add('no3d')})},{rootMargin:'600px'});o.observe(s)})();
 </script>
 </body>
 </html>
