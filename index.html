@@ -287,6 +287,8 @@ section[id]{scroll-margin-top:80px}
 .btn-primary:active{transform:translateY(1px)}
 .btn-line{background:transparent;color:var(--c-ink);border-color:var(--c-ink)}
 .btn-line:hover{background:var(--c-ink);color:var(--c-bg)}
+.btn-call{background:#19B4D0;color:var(--c-ink)}
+.btn-call:hover{background:#3CC3DB}
 .skip{position:absolute;left:12px;top:-100px;z-index:200;background:var(--c-ink);color:#fff;padding:10px 18px;border-radius:var(--r-pill);font-weight:700;text-decoration:none}
 .skip:focus{top:12px}
 .apply-time{margin-top:12px;font-size:15px;color:var(--c-muted)}
@@ -474,6 +476,7 @@ a:focus-visible,.btn:focus-visible,button:focus-visible{outline:3px solid var(--
 .talk-video button span{width:76px;height:76px;border-radius:50%;background:var(--c-pink);display:grid;place-items:center;box-shadow:0 10px 30px rgba(0,0,0,.35)}
 .talk-video button span::after{content:"";border-left:24px solid #fff;border-top:15px solid transparent;border-bottom:15px solid transparent;margin-left:7px}
 .talk-video button[hidden]{display:none}
+.talk-col{width:min(100%,300px)}.talk-line{margin:0 0 16px;font-weight:700;font-size:22px;line-height:1.25;color:var(--c-ink);text-wrap:balance}.talk-col .btn{width:100%;margin-top:16px}@media (max-width:640px){.talk-col{margin:0 auto}.talk-line{text-align:center}}
 .meet{padding-top:clamp(32px,4vw,48px)}
 .meet .wrap{display:grid;grid-template-columns:300px minmax(0,1fr);gap:clamp(32px,7vw,96px);align-items:center}
 .who{list-style:none;margin:20px 0 0;padding:0}
@@ -664,7 +667,7 @@ a:focus-visible,.btn:focus-visible,button:focus-visible{outline:3px solid var(--
           <p class="lead">I coach people who were told what they can’t do, and want to build muscle anyway.</p>
           <div class="actions">
             <a class="btn btn-primary" href="https://forms.gle/NFUPkJZfpTfDT59e7">Apply for coaching</a>
-            <a class="btn btn-line" href="https://calendar.app.google/Uz3MCDGrcxEpje1r5" target="_blank" rel="noopener">Book a free call</a>
+            <a class="btn btn-call" href="https://calendar.app.google/Uz3MCDGrcxEpje1r5" target="_blank" rel="noopener">Book a free call</a>
           </div>
           <p class="apply-time"><strong>Not sure yet?</strong> Talk with me for 15 minutes first.</p>
           <p class="apply-time"><a href="/macros" style="color:inherit;font-weight:700">Get my macros</a></p>
@@ -684,10 +687,14 @@ a:focus-visible,.btn:focus-visible,button:focus-visible{outline:3px solid var(--
 
   <section class="section meet">
     <div class="wrap">
+      <div class="talk-col">
+      <p class="talk-line">“I walked into a gym with no idea what I was doing.”</p>
       <div class="talk-video">
             <video id="talk-video" poster="img/story-video.webp" preload="none" playsinline width="720" height="1280" aria-label="Aaron talks about learning to move again after his wreck"><source src="img/story-video.mp4" type="video/mp4"></video>
             <button type="button" id="talk-play" aria-label="Play Aaron's video"><span></span></button>
           </div>
+      <a class="btn btn-call" href="https://calendar.app.google/Uz3MCDGrcxEpje1r5" target="_blank" rel="noopener">Book a free call</a>
+      </div>
       <div>
         <h2 class="h2">Who I help</h2>
         <ul class="who">
