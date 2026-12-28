@@ -726,6 +726,13 @@ a:focus-visible,.btn:focus-visible,button:focus-visible{outline:3px solid var(--
 .meet .meet-top{display:block;margin-bottom:clamp(40px,5vw,64px)}.meet-top .h2{text-align:center}
 .results+.standard{padding-top:clamp(56px,6vw,96px)}.application .h2{text-align:center}.application{padding-bottom:clamp(40px,4vw,56px)}
 .end-macro{padding:8px 0;text-align:center;font-weight:700;font-size:16px;color:var(--c-bg);text-decoration:underline;text-underline-offset:4px}
+/* closing call to action */
+.apply .end{display:block;text-align:center}.apply .end h2{margin:0;font-size:clamp(28px,4.6vw,64px)}.apply .end h2 span{white-space:nowrap}
+.apply .end-lead{margin:20px auto 0;font-size:clamp(19px,1.7vw,23px);font-weight:400;line-height:1.5;color:var(--c-ink-soft)}.end-lead span{display:block;text-wrap:balance}
+.apply .end .end-act{display:grid;grid-template-columns:1fr 1fr;gap:14px;max-width:580px;margin:30px auto 0}
+.apply .end-no{margin:28px 0 0;font-size:20px;font-weight:700;text-transform:uppercase;color:#F26CC4}
+.apply .end-tag{margin:10px 0 14px;font-size:15px;font-weight:400;text-transform:uppercase;letter-spacing:.03em;color:var(--c-ink-soft)}
+@media(max-width:640px){.apply .end .end-act{grid-template-columns:1fr}}
 @media(max-width:800px){.wyg{grid-template-columns:1fr;padding:24px 20px;gap:16px}.wyg li{font-size:17px}.std{grid-template-columns:1fr;gap:28px;border-radius:24px}}
 </style></head>
 <body>
@@ -900,12 +907,13 @@ a:focus-visible,.btn:focus-visible,button:focus-visible{outline:3px solid var(--
   </section>
 
   <section class="section apply" id="apply">
-    <div class="wrap">
-      <div>
-        <h2><span>Build muscle.</span> <span>Lose body fat.</span> <span>Protect your joints.</span></h2>
-        <h3 class="lead" style="margin:0;font-weight:500">No contracts. Old injuries welcome.</h3>
-      </div>
-      <div class="end-act"><a class="btn" href="https://forms.gle/NFUPkJZfpTfDT59e7">Apply for coaching</a><a class="btn btn-call" href="https://calendar.app.google/Uz3MCDGrcxEpje1r5" target="_blank" rel="noopener">Book a free call</a><p class="end-note">Not sure yet? Talk with me for 15 minutes first.</p><a class="end-macro" href="/macros">Get your free macros</a></div>
+    <div class="wrap end">
+      <h2><span>Your next chapter</span> <span>starts here.</span></h2>
+      <p class="end-lead"><span>Stop guessing. Start training with intention.</span> <span>Let’s build something.</span></p>
+      <div class="end-act"><a class="btn" href="https://forms.gle/NFUPkJZfpTfDT59e7">Apply for coaching</a><a class="btn btn-call" href="https://calendar.app.google/Uz3MCDGrcxEpje1r5" target="_blank" rel="noopener">Book a free call</a></div>
+      <p class="end-no">No contracts. Just results.</p>
+      <p class="end-tag">AM Training Co. | Train with purpose.</p>
+      <a class="end-macro" href="/macros">Get your free macros</a>
     </div>
   </section>
 </main>
