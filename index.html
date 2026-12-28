@@ -704,6 +704,11 @@ a:focus-visible,.btn:focus-visible,button:focus-visible{outline:3px solid var(--
 .wins .say blockquote{margin:0 0 28px}.wins li:nth-child(2) blockquote p{font-size:clamp(20px,1.75vw,25px);line-height:1.4}
 .wins .say blockquote p{font-size:clamp(32px,2.6vw,38px);font-weight:700;line-height:1.12;text-wrap:balance}
 @media(max-width:960px){.wins{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin:24px -16px 0;padding:0 16px 8px;scroll-padding:0 16px;scrollbar-width:none}.wins li{flex:0 0 min(80%,340px);scroll-snap-align:start}.wins .in{padding:18px 18px 22px}.wins .feature-num{font-size:34px}.wins .feature-win{font-size:16px}.wins blockquote p{font-size:15px}.wins li:nth-child(2) blockquote p{font-size:19px}.wins .say blockquote p{font-size:33px}.scan-head{margin-top:48px}}
+/* bottom: apply or call */
+.end-act{display:flex;flex-direction:column;gap:12px}
+.apply .end-act .btn{width:100%;justify-self:stretch;text-align:center;justify-content:center}
+.apply .end-act .btn-call{background:var(--c-bg);color:var(--c-ink);border-color:var(--c-cyan)}.apply .end-act .btn-call:hover{background:var(--c-ice);color:var(--c-ink)}
+.apply .end-note{margin:2px 0 0;font-size:15px;font-weight:400;text-align:center;color:var(--c-ink-soft)}
 </style></head>
 <body>
 <a class="skip" href="#top">Skip to content</a>
@@ -741,8 +746,6 @@ a:focus-visible,.btn:focus-visible,button:focus-visible{outline:3px solid var(--
           <p class="apply-time"><strong>Not sure yet?</strong> Talk with me for 15 minutes first.</p>
           <p class="apply-time">Starting at $150 a month. The application takes about 5 to 10 minutes.</p>
           <p class="g-rating"><a href="https://share.google/W2tq5lYzxGnyGdhFo" target="_blank" rel="noopener"><span class="stars" aria-hidden="true">★★★★★</span> 5.0 on Google · 10 reviews</a></p>
-          <p class="apply-time"><a href="/macros" style="color:inherit;font-weight:700">Get my macros</a></p>
-          <p class="apply-time"><a href="/lifts" style="color:inherit;font-weight:700">Get my lift numbers</a></p>
         </div>
         <div class="banner-photo"><img src="img/hero.webp" alt="Aaron Munoz in a white tank top and backwards cap in the gym" width="1031" height="1288"></div>
       </div>
@@ -878,7 +881,7 @@ a:focus-visible,.btn:focus-visible,button:focus-visible{outline:3px solid var(--
         <h2><span>Build muscle.</span> <span>Lose body fat.</span> <span>Protect your joints.</span></h2>
         <h3 class="lead" style="margin:0;font-weight:500">No contracts. Old injuries welcome.</h3>
       </div>
-      <a class="btn" href="https://forms.gle/NFUPkJZfpTfDT59e7">Apply for coaching</a>
+      <div class="end-act"><a class="btn" href="https://forms.gle/NFUPkJZfpTfDT59e7">Apply for coaching</a><a class="btn btn-call" href="https://calendar.app.google/Uz3MCDGrcxEpje1r5" target="_blank" rel="noopener">Book a free call</a><p class="end-note">Not sure yet? Talk with me for 15 minutes first.</p></div>
     </div>
   </section>
 </main>
@@ -893,7 +896,7 @@ a:focus-visible,.btn:focus-visible,button:focus-visible{outline:3px solid var(--
       <a href="https://www.facebook.com/profile.php?id=61596537607049">Facebook</a>
       <a href="https://forms.gle/NFUPkJZfpTfDT59e7">Apply</a>
       <a href="https://share.google/W2tq5lYzxGnyGdhFo" target="_blank" rel="noopener">Google reviews</a>
-      <a href="/supplements">Supplements</a>
+      <a href="/calculators">Calculators</a><a href="/supplements">Supplements</a>
       <a href="privacy.html">Privacy</a>
       <a href="terms.html">Terms</a>
       <a href="accessibility.html">Accessibility</a>
