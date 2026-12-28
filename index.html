@@ -716,7 +716,7 @@ a:focus-visible,.btn:focus-visible,button:focus-visible{outline:3px solid var(--
 .wyg{list-style:none;margin:28px auto 0;max-width:1000px;padding:26px 34px;display:grid;grid-template-columns:1fr 1fr;gap:14px 32px;background:var(--c-bg);border:1px solid var(--c-line);border-radius:22px}
 .wyg li{display:grid;grid-template-columns:24px minmax(0,1fr);gap:12px;align-items:center;font-size:17px;line-height:1.35}
 .wyg svg{width:24px;height:24px;fill:none;stroke:var(--c-pink);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.get{padding-bottom:0}.standard{padding-top:clamp(48px,5vw,72px)}
+.get{padding-bottom:clamp(56px,6vw,88px)}
 .std{border-radius:28px;padding:clamp(28px,5vw,64px);color:var(--c-bg);display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:36px clamp(32px,5vw,72px);align-items:center;background:radial-gradient(620px 460px at 100% 0,rgba(24,176,208,.34),transparent 70%),radial-gradient(620px 460px at 0 100%,rgba(232,64,176,.30),transparent 70%),#0A141C}
 .std .std-k{margin:0;color:var(--c-bg);font-size:clamp(17px,1.6vw,21px);line-height:1.3;letter-spacing:.02em}
 .std-big{margin:14px 0 0;color:var(--c-pink);font-weight:700;text-transform:uppercase;font-size:clamp(36px,4.6vw,62px);line-height:1.05}
@@ -724,7 +724,7 @@ a:focus-visible,.btn:focus-visible,button:focus-visible{outline:3px solid var(--
 .std ul{list-style:none;margin:0;padding:0}.std li{padding:13px 0;border-top:1px solid var(--c-rule-dark);font-size:19px;font-weight:700}.std li span{font-weight:300;color:var(--c-ink-soft)}
 .std blockquote{grid-column:1/-1;margin:0;padding:28px 0 0;border-top:2px solid var(--c-cyan)}.std blockquote p{margin:0;font-size:clamp(19px,1.9vw,25px);line-height:1.45;font-weight:600}
 .meet .meet-top{display:block;margin-bottom:clamp(40px,5vw,64px)}.meet-top .h2{text-align:center}
-.results+.meet{padding-top:clamp(56px,6vw,96px)}.application .h2{text-align:center}
+.results+.standard{padding-top:clamp(56px,6vw,96px)}.application .h2{text-align:center}
 .end-macro{padding:8px 0;text-align:center;font-weight:700;font-size:16px;color:var(--c-bg);text-decoration:underline;text-underline-offset:4px}
 @media(max-width:800px){.wyg{grid-template-columns:1fr;padding:24px 20px;gap:16px}.wyg li{font-size:17px}.std{grid-template-columns:1fr;gap:28px;border-radius:24px}}
 </style></head>
@@ -785,24 +785,15 @@ a:focus-visible,.btn:focus-visible,button:focus-visible{outline:3px solid var(--
     </div>
   </section>
 
-  <section class="section standard" id="standard">
-    <div class="wrap"><div class="std">
-      <div><h2 class="std-k">The AM Training Co. Standard</h2><p class="std-big">We don’t chase reps. We build results.</p></div>
-      <div><p class="std-lead">Lead by example.</p>
-      <ul><li>Actions <span>over words.</span></li><li>Education <span>over dependency.</span></li><li>Purpose <span>over ego.</span></li><li>Progress <span>over perfection.</span></li></ul></div>
-      <blockquote><p>“You shouldn’t have to rely on a coach forever. You should leave knowing more about your body than when you started.”</p></blockquote>
-    </div></div>
-  </section>
-
   <section class="section results" id="results">
     <div class="wrap">
       <h2 class="h2">Real clients. Real results.</h2>
-      <p class="results-note">Results shown are from individual clients and are not typical or guaranteed. Individual results vary based on starting point, genetics, consistency, health, and other factors. Client results are shared with permission.</p>
       <ul class="wins" tabindex="0" aria-label="Client stories">
         <li><img src="img/client-1.webp" alt="Amanda before and after: about 300 lb at the start, 102.8 lb lighter a year later" loading="lazy" width="1000" height="1000"><div class="in"><h3 class="feature-num">102.8 lb down</h3><p class="feature-sub">Amanda, in one year</p><p class="feature-win">Her favorite milestone: buckling her airplane seat belt with room to spare.</p><blockquote><p>“Working with my personal trainer Aaron has been a game changer. He’s helped me with form, technique, training plans, accountability, and motivation. And he’s celebrated every single win with me, big or small.”</p></blockquote></div></li>
         <li><img src="img/client-2.webp" alt="Tom before and after: leaner and more muscular" loading="lazy" width="1000" height="1000"><div class="in"><h3 class="feature-num">30 lb down</h3><p class="feature-sub">Tom, client for 1 year</p><blockquote><p>“I’m down 30 pounds and increased muscle mass, strength and confidence. Highly recommend.”</p></blockquote></div></li>
         <li class="say"><div class="in"><blockquote><p>“50 pounds down and still dropping!”</p></blockquote><h3 class="feature-num">50 lb down</h3><p class="feature-sub">Bethany, AM Training Co client</p></div></li>
       </ul>
+      <p class="results-note">Results shown are from individual clients and are not typical or guaranteed. Individual results vary based on starting point, genetics, consistency, health, and other factors. Client results are shared with permission.</p>
       <h3 class="scan-head">InBody scan results</h3>
       <div class="big">
         <div><h4 class="stat">105 lb</h4><span>of body fat lost by 6 clients</span></div>
@@ -821,6 +812,15 @@ a:focus-visible,.btn:focus-visible,button:focus-visible{outline:3px solid var(--
         </tbody>
       </table>
     </div>
+  </section>
+
+  <section class="section standard" id="standard">
+    <div class="wrap"><div class="std">
+      <div><h2 class="std-k">The AM Training Co. Standard</h2><p class="std-big">We don’t chase reps. We build results.</p></div>
+      <div><p class="std-lead">Lead by example.</p>
+      <ul><li>Actions <span>over words.</span></li><li>Education <span>over dependency.</span></li><li>Purpose <span>over ego.</span></li><li>Progress <span>over perfection.</span></li></ul></div>
+      <blockquote><p>“You shouldn’t have to rely on a coach forever. You should leave knowing more about your body than when you started.”</p></blockquote>
+    </div></div>
   </section>
 
   <section class="section meet" id="meet">
@@ -874,7 +874,7 @@ a:focus-visible,.btn:focus-visible,button:focus-visible{outline:3px solid var(--
 
   <section class="section application" id="application">
     <div class="wrap">
-      <h2 class="h2">Application process</h2>
+      <h2 class="h2">How it works</h2>
       <ol class="how"><li><img src="img/step-apply.webp" alt="Woman using a laptop on a white couch" style="object-position:62% 40%" width="800" height="1200" loading="lazy" decoding="async"><b class="step-num">1</b><div><h3>You apply</h3><p>A short form about your goals, schedule and old injuries.</p></div></li><li><img src="img/rdl.webp" alt="Aaron doing a barbell Romanian deadlift" style="object-position:62% 35%" width="1000" height="1166" loading="lazy" decoding="async"><b class="step-num">2</b><div><h3>I build your plan</h3><p>Training and macros built around your life and your body.</p></div></li><li><img src="img/step-checkin.webp" alt="Woman smiling while holding her phone" style="object-position:55% 30%" width="800" height="1221" loading="lazy" decoding="async"><b class="step-num">3</b><div><h3>We check in</h3><p>Every week a check-in. Every month a full review and next month’s plan.</p></div></li><li><img src="img/step-why.webp" alt="Woman smiling while pressing a dumbbell overhead" style="object-position:50% 30%" width="750" height="1120" loading="lazy" decoding="async"><b class="step-num">4</b><div><h3>You learn the why</h3><p>So you can keep the results for life.</p></div></li></ol>
     </div>
   </section>
