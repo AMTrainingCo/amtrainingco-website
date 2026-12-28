@@ -3,7 +3,7 @@
 <head>
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://cloudflareinsights.com; frame-src https://app.kit.com; form-action 'self' https://app.kit.com; base-uri 'self'; object-src 'none'">
 <!-- Google tag (GA4) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-JZYD002LBW"></script>
+<script src="/js/track.js"></script><script async src="https://www.googletagmanager.com/gtag/js?id=G-JZYD002LBW"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-JZYD002LBW');</script>
 
 <meta charset="utf-8">
@@ -450,22 +450,6 @@ a:focus-visible,.btn:focus-visible,button:focus-visible{outline:3px solid var(--
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "fcaa627dafe848449b7de14ce2cb7494"}'></script><!-- End Cloudflare Web Analytics -->
 <script>
 (function(){var b=document.getElementById('copy-code');if(!b)return;b.addEventListener('click',function(){var t='AMTRAINING10';var done=function(){b.textContent='Copied';setTimeout(function(){b.textContent='Copy code'},2000)};if(navigator.clipboard){navigator.clipboard.writeText(t).then(done,function(){})}else{done()}})})();
-</script>
-<script>
-/* Click events for conversion tracking. Pushes to window.dataLayer; no tracker is loaded yet. */
-(function(){
-  window.dataLayer=window.dataLayer||[];
-  document.addEventListener('click',function(e){
-    var a=e.target.closest&&e.target.closest('a,button');
-    if(!a)return;
-    var href=a.getAttribute('href')||'';
-    var type=null;
-    if(href.indexOf('forms.gle')>-1||href.indexOf('app.kit.com')>-1)type='apply_or_signup';
-    else if(href==='/macros'||href==='/calculators'||href.indexOf('/lifts')>-1)type='calculator';
-    else if(a.id==='copy-code')type='copy_discount_code';
-    if(type)window.dataLayer.push({event:'site_click',click_type:type,click_text:(a.textContent||'').trim().slice(0,60),click_section:(a.closest('section')||{}).id||''});
-  });
-})();
 </script>
 </body>
 </html>
