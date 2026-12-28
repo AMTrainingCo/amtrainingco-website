@@ -22,7 +22,7 @@
     });
 
     /* Cards and steps: rise in one after another */
-    ['.tiles', '.big', '.cards', '.steps', '.starts'].forEach(function (group) {
+    ['.tiles', '.wins', '.big', '.cards', '.steps', '.starts'].forEach(function (group) {
       gsap.utils.toArray(group).forEach(function (el) {
         gsap.from(el.children, {
           y: 36, autoAlpha: 0, duration: 0.6, stagger: 0.1, ease: 'power2.out', clearProps: 'all',

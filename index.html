@@ -690,6 +690,20 @@ a:focus-visible,.btn:focus-visible,button:focus-visible{outline:3px solid var(--
 .more blockquote{margin:14px 0 0}.more blockquote p{margin:0;font-size:clamp(18px,1.6vw,21px);line-height:1.5;text-wrap:pretty}
 .more figcaption{margin-top:12px;font-weight:700;color:var(--c-pink-deep)}
 @media(max-width:640px){.more{grid-template-columns:104px minmax(0,1fr);gap:16px;margin-top:40px}.more .t{display:contents}.more h3{font-size:25px}.more blockquote,.more figcaption{grid-column:1/-1;margin-top:0}}
+/* client stories side by side */
+.wins{list-style:none;margin:40px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.wins li{display:flex;flex-direction:column;border-radius:20px;overflow:hidden;background:rgba(255,255,255,.06);border:1px solid var(--c-rule-dark)}
+.wins img{width:100%;height:auto;aspect-ratio:1;object-fit:cover}
+.wins .in{padding:24px 24px 28px}
+.wins .feature-num{font-size:clamp(34px,3.3vw,46px);white-space:nowrap}
+.wins li:nth-child(2) .feature-num{color:var(--c-cyan)}
+.wins .feature-sub{margin-top:8px;font-size:16px}
+.wins .feature-win{margin-top:16px;font-size:18px}
+.wins blockquote{margin:16px 0 0}.wins blockquote p{margin:0;font-size:17px;font-weight:300;line-height:1.5;color:var(--c-bg)}
+.wins .say{justify-content:center;background:radial-gradient(420px 420px at 100% 0,rgba(24,176,208,.30),transparent 70%),radial-gradient(420px 420px at 0 100%,rgba(232,64,176,.34),transparent 70%),rgba(255,255,255,.04)}
+.wins .say blockquote{margin:0 0 28px}.wins li:nth-child(2) blockquote p{font-size:clamp(20px,1.75vw,25px);line-height:1.4}
+.wins .say blockquote p{font-size:clamp(32px,2.6vw,38px);font-weight:700;line-height:1.12;text-wrap:balance}
+@media(max-width:960px){.wins{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin:24px -16px 0;padding:0 16px 8px;scroll-padding:0 16px;scrollbar-width:none}.wins li{flex:0 0 min(80%,340px);scroll-snap-align:start}.wins .in{padding:18px 18px 22px}.wins .feature-num{font-size:34px}.wins .feature-win{font-size:16px}.wins blockquote p{font-size:15px}.wins li:nth-child(2) blockquote p{font-size:19px}.wins .say blockquote p{font-size:33px}.scan-head{margin-top:48px}}
 </style></head>
 <body>
 <a class="skip" href="#top">Skip to content</a>
@@ -766,28 +780,11 @@ a:focus-visible,.btn:focus-visible,button:focus-visible{outline:3px solid var(--
     <div class="wrap">
       <h2 class="h2">Real clients. Real results.</h2>
       <p class="results-note">Results shown are from individual clients and are not typical or guaranteed. Individual results vary based on starting point, genetics, consistency, health, and other factors. Client results are shared with permission.</p>
-      <div class="feature">
-        <img src="img/client-1.webp" alt="Amanda before and after: about 300 lb at the start, 102.8 lb lighter a year later" loading="lazy" width="1000" height="1000">
-        <div class="feature-text">
-          <h3 class="feature-num">102.8 lb down</h3>
-          <p class="feature-sub">Amanda, in one year</p>
-          <p class="feature-win">Her favorite milestone: buckling her airplane seat belt with room to spare.</p>
-          <blockquote><p>“Working with my personal trainer Aaron has been a game changer. He’s helped me with form, technique, training plans, accountability, and motivation. And he’s celebrated every single win with me, big or small.”</p></blockquote>
-        </div>
-      </div>
-      <div class="feature feature-flip">
-        <img src="img/client-2.webp" alt="Tom before and after: leaner and more muscular" loading="lazy" width="1000" height="1000">
-        <div class="feature-text">
-          <h3 class="feature-num">30 lb down</h3>
-          <p class="feature-sub">Tom, client for 1 year</p>
-          <blockquote><p>“I’m down 30 pounds and increased muscle mass, strength and confidence. Highly recommend.”</p></blockquote>
-        </div>
-      </div>
-      <div class="feature-solo">
-        <h3 class="feature-num">50 lb down</h3>
-        <p class="feature-sub">Bethany, AM Training Co client</p>
-        <blockquote><p style="font-weight:300;font-size:18px">“50 pounds down and still dropping!”</p></blockquote>
-      </div>
+      <ul class="wins" tabindex="0" aria-label="Client stories">
+        <li><img src="img/client-1.webp" alt="Amanda before and after: about 300 lb at the start, 102.8 lb lighter a year later" loading="lazy" width="1000" height="1000"><div class="in"><h3 class="feature-num">102.8 lb down</h3><p class="feature-sub">Amanda, in one year</p><p class="feature-win">Her favorite milestone: buckling her airplane seat belt with room to spare.</p><blockquote><p>“Working with my personal trainer Aaron has been a game changer. He’s helped me with form, technique, training plans, accountability, and motivation. And he’s celebrated every single win with me, big or small.”</p></blockquote></div></li>
+        <li><img src="img/client-2.webp" alt="Tom before and after: leaner and more muscular" loading="lazy" width="1000" height="1000"><div class="in"><h3 class="feature-num">30 lb down</h3><p class="feature-sub">Tom, client for 1 year</p><blockquote><p>“I’m down 30 pounds and increased muscle mass, strength and confidence. Highly recommend.”</p></blockquote></div></li>
+        <li class="say"><div class="in"><blockquote><p>“50 pounds down and still dropping!”</p></blockquote><h3 class="feature-num">50 lb down</h3><p class="feature-sub">Bethany, AM Training Co client</p></div></li>
+      </ul>
       <h3 class="scan-head">InBody scan results</h3>
       <div class="big">
         <div><h4 class="stat">105 lb</h4><span>of body fat lost by 6 clients</span></div>
