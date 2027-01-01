@@ -1,0 +1,31 @@
+/* Dark look for the sections that used to be white. Loaded after the page's own styles. */
+html{background:#0A131D}
+body{background:#0A131D;color:#fff}
+.nav,.promises,.get,.meet,.coach,.application,.faq,.foot,.mbar,.story,.art{--c-bg:#101C29;--c-ink:#fff;--c-muted:#BAC6D2;--c-line:rgba(255,255,255,.15);--c-field:rgba(255,255,255,.22);--c-pink:#FF9ADB;--c-pink-deep:#FF9ADB;--c-cyan:#6FE3F5;--c-ice:rgba(255,255,255,.14);color:#fff}
+.topbar{background:#060C13}
+/* menu, phone bar, footer */
+.nav{background:rgba(10,19,29,.84);border-color:rgba(255,255,255,.1);-webkit-backdrop-filter:blur(18px) saturate(1.5);backdrop-filter:blur(18px) saturate(1.5)}
+.mbar{background:rgba(10,19,29,.84);border-color:rgba(255,255,255,.1)}
+.nav .btn,.mbar .btn{-webkit-backdrop-filter:none;backdrop-filter:none}
+.foot{background:#060C13;border-top:1px solid rgba(255,255,255,.1)}.foot a:hover{color:#FF9ADB}
+.btn-call,.btn-line,.nav .btn-guide{background:rgba(255,255,255,.12);color:#fff;border-color:rgba(255,255,255,.4);box-shadow:var(--rim),0 12px 26px -12px rgba(0,0,0,.6)}
+.btn-call:hover,.btn-line:hover,.nav .btn-guide:hover{background:rgba(255,255,255,.22);color:#fff}
+/* one glass surface for every panel; no blur, since nothing moves behind these */
+.promises,.wyg,.who li,.why li,.faq details:not(.more),.glass{border:1px solid rgba(255,255,255,.17);background:linear-gradient(155deg,rgba(255,255,255,.13) 0,rgba(255,255,255,.05) 42%,rgba(255,255,255,.08) 100%);box-shadow:inset 0 1px 1px rgba(255,255,255,.28),0 24px 44px -28px rgba(0,0,0,.8)}
+.promises{margin-top:16px;padding:20px 24px;border-radius:20px}.promises b{color:#fff}
+.wyg svg{stroke:#FF9ADB}
+.talk-video{box-shadow:0 0 0 1px rgba(255,255,255,.28),0 30px 60px -28px rgba(0,0,0,.9)}
+.who{display:grid;gap:14px}.who li,.who li:first-child{padding:20px 24px;border:1px solid rgba(255,255,255,.17);border-radius:18px}
+.coach{background:#060C13}
+/* X-ray melts into the page like film on a light box */
+.coach-photo img,.xray{mix-blend-mode:screen;-webkit-mask-image:radial-gradient(ellipse 62% 60% at 50% 46%,#000 52%,transparent 100%);mask-image:radial-gradient(ellipse 62% 60% at 50% 46%,#000 52%,transparent 100%);border-radius:0}
+.how li{box-shadow:0 0 0 1px rgba(255,255,255,.2),0 26px 48px -28px rgba(0,0,0,.9)}
+.why svg{stroke:#6FE3F5}.why li{padding:24px;border-radius:18px}
+.faq details:not(.more){border-radius:16px}.faq details[open]:not(.more){border-color:rgba(111,227,245,.7)}
+@media(max-width:640px){.why{grid-template-columns:1fr}.why li{display:grid;grid-template-columns:38px 1fr;column-gap:14px;padding:16px 18px}.why svg{grid-row:1/3;margin:2px 0 0}.why h3{font-size:17px}.why p{margin-top:4px;font-size:15px}}
+@media (prefers-reduced-transparency:reduce){.nav,.mbar{background:#0A131D;-webkit-backdrop-filter:none;backdrop-filter:none}.btn-call,.btn-line,.nav .btn-guide{background:#2C3A4A}}
+.talk-video button span{background:#D42C9B}
+.hero .story-bar{border:1px solid rgba(255,255,255,.17);border-radius:16px;background:linear-gradient(155deg,rgba(255,255,255,.13) 0,rgba(255,255,255,.05) 42%,rgba(255,255,255,.08) 100%);box-shadow:inset 0 1px 1px rgba(255,255,255,.28)}
+.btn-call,.btn-line,.nav .btn-guide{--rim:inset 0 1px 1px rgba(255,255,255,.55),inset 0 -1px 1px rgba(255,255,255,.18)}
+.banner .sg>.on{opacity:.66}
+.hero .story-bar-go{color:#FF9ADB}

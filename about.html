@@ -10,7 +10,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>About Aaron Munoz | AM Training Co.</title>
 <meta name="description" content="Doctors told his family to say goodbye. Now Yukon coach Aaron Munoz helps busy adults build muscle and lose body fat with online coaching.">
-<meta property="og:title" content="Doctors Told His Family to Say Goodbye. Now This Yukon Coach Helps Busy Adults Build Muscle and Lose Body Fat">
+<meta property="og:title" content="Doctors told my family to say goodbye.">
 <meta property="og:description" content="The story behind AM Training Co. and coach Aaron Munoz.">
 <meta property="og:image" content="https://amtrainingco.com/img/story-suit.jpg">
 <meta property="og:url" content="https://amtrainingco.com/about.html">
@@ -57,7 +57,7 @@
 *,*::before,*::after{box-sizing:border-box}
 html,body{overflow-x:clip}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--c-bg);color:var(--c-ink);font-family:var(--f-body);font-size:17px;line-height:1.6}
+body{margin:0;background:radial-gradient(circle at 0% 18%,rgba(24,176,208,.22),rgba(24,176,208,0) 34%),radial-gradient(circle at 100% 46%,rgba(24,176,208,.2),rgba(24,176,208,0) 36%),radial-gradient(circle at 0% 78%,rgba(232,64,176,.08),rgba(232,64,176,0) 30%),radial-gradient(circle at 100% 92%,rgba(24,176,208,.18),rgba(24,176,208,0) 34%),var(--c-bg);background-attachment:fixed;color:var(--c-ink);font-family:var(--f-body);font-size:17px;line-height:1.6}
 img{display:block;max-width:100%;height:auto}
 h1,h2,h3{text-wrap:balance;font-family:var(--f-head);font-weight:700;color:var(--c-ink);line-height:1.04;margin:0;overflow-wrap:break-word;min-width:0}
 h1,h2{text-transform:uppercase}
@@ -67,7 +67,7 @@ a{color:inherit}
 .section{padding:clamp(64px,9vw,112px) 0}
 section[id]{scroll-margin-top:80px}
 .h2{font-size:clamp(32px,4.4vw,56px)}
-.lead{font-weight:300;font-size:clamp(18px,1.6vw,21px);color:var(--c-muted);max-width:40ch}
+.lead{font-weight:300;font-size:clamp(18px,1.6vw,21px);color:var(--c-muted);max-width:40ch;text-wrap:pretty}
 .center{text-align:center}
 .center .lead{margin-left:auto;margin-right:auto}
 
@@ -77,6 +77,14 @@ section[id]{scroll-margin-top:80px}
 .btn-primary:active{transform:translateY(1px)}
 .btn-line{background:transparent;color:var(--c-ink);border-color:var(--c-ink)}
 .btn-line:hover{background:var(--c-ink);color:var(--c-bg)}
+.btn-call{background:var(--c-bg);color:var(--c-ink);border-color:var(--c-cyan)}
+.btn-call:hover{background:var(--c-ice)}
+.skip{position:absolute;left:12px;top:-100px;z-index:200;background:var(--c-ink);color:#fff;padding:10px 18px;border-radius:var(--r-pill);font-weight:700;text-decoration:none}
+.skip:focus{top:12px}
+.apply-time{margin-top:12px;font-size:15px;color:var(--c-muted)}
+.g-rating{margin-top:8px;font-size:15px;font-weight:600;color:var(--c-ink)}
+.g-rating a{color:inherit;text-decoration:none;border-bottom:1px solid var(--c-cyan)}
+.g-rating .stars{color:#F4B400;letter-spacing:1px}
 a:focus-visible,.btn:focus-visible,button:focus-visible{outline:3px solid var(--c-cyan);outline-offset:3px;transition:none}
 
 /* top bar + nav */
@@ -96,6 +104,12 @@ a:focus-visible,.btn:focus-visible,button:focus-visible{outline:3px solid var(--
 
 
 /* hero banner */
+.story-bar{display:flex;align-items:center;gap:14px;background:#111;color:#fff;border-radius:var(--r-md);padding:14px 20px;margin-bottom:12px;text-decoration:none}
+.story-bar-k{background:#C4168F;color:#fff;font-weight:700;font-size:13px;letter-spacing:.06em;text-transform:uppercase;padding:5px 10px;border-radius:999px;white-space:nowrap}
+.story-bar-t{font-weight:700;font-size:16px;line-height:1.3;flex:1;text-wrap:pretty}
+.story-bar-go{color:var(--c-pink);font-weight:700;white-space:nowrap}
+@media (max-width:640px){.story-bar{flex-wrap:wrap;gap:8px 12px;padding:14px 16px}.story-bar-t{flex-basis:100%;order:2}.story-bar-go{order:3}}
+
 .hero{padding:clamp(16px,2vw,24px) 0 0}
 .banner{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);align-items:stretch;background:var(--c-ice);border-radius:var(--r-md);overflow:hidden}
 .banner-text{padding:clamp(32px,5vw,72px) clamp(24px,4vw,64px);align-self:center}
@@ -105,6 +119,15 @@ a:focus-visible,.btn:focus-visible,button:focus-visible{outline:3px solid var(--
 .actions{display:flex;flex-wrap:wrap;gap:16px;margin-top:32px}
 .banner-photo{min-height:100%;position:relative}
 .banner-photo img{width:100%;height:100%;min-height:560px;object-fit:cover;object-position:50% 25%}
+/* layered depth: glow layers behind the copy and a shadowed photo that sits above the card */
+.banner{position:relative;isolation:isolate}
+.banner::before,.banner::after{content:"";position:absolute;border-radius:50%;pointer-events:none;z-index:-1;filter:blur(18px)}
+.banner::before{width:620px;height:620px;left:-220px;top:-200px;background:radial-gradient(circle,rgba(24,176,208,.38),rgba(24,176,208,0) 66%)}
+.banner::after{width:520px;height:520px;right:-180px;bottom:-220px;background:radial-gradient(circle,rgba(14,26,36,.22),rgba(14,26,36,0) 68%)}
+.banner-text{position:relative;z-index:1}
+.banner-photo{z-index:1}
+.banner-photo img{box-shadow:inset 40px 0 60px -40px rgba(14,26,36,.35)}
+@media (max-width:760px){.banner::before{width:380px;height:380px;left:-140px;top:-150px}.banner::after{display:none}}
 
 /* promise strip */
 .promises{list-style:none;margin:0;padding:24px 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;border-bottom:1px solid var(--c-line)}
@@ -113,31 +136,25 @@ a:focus-visible,.btn:focus-visible,button:focus-visible{outline:3px solid var(--
 .promises span{font-size:15px;color:var(--c-muted)}
 
 /* who I help tiles */
-.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:40px}
-.tile{position:relative;display:block;border-radius:var(--r-md);overflow:hidden;text-decoration:none;color:var(--c-bg);background:var(--c-black)}
-.tile img{width:100%;aspect-ratio:4/5;object-fit:cover}
-.tile{transition:transform .2s ease}
-.tile:hover{transform:translateY(-4px)}
-.tile .bar{position:absolute;left:0;right:0;bottom:0;background:var(--c-black);padding:16px 20px}
-.tile h3{color:var(--c-bg);font-size:21px}
-.tile p{font-size:15px;color:var(--c-ink-soft);margin-top:4px}
 
 /* results band */
-.results{background:var(--c-black);color:var(--c-bg)}
+.results{background:var(--c-black);color:var(--c-bg);position:relative;isolation:isolate}
+.cards{position:relative}
+.card{box-shadow:0 28px 60px -24px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.06)}
 .results h2{color:var(--c-bg)}
 .results .lead{color:var(--c-ink-soft);margin-top:16px}
 .big{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:32px}
 .big div{border-top:2px solid var(--c-pink);padding-top:16px}
-.big b{display:block;font-size:clamp(48px,6vw,84px);line-height:1;color:#0B7A93;font-variant-numeric:tabular-nums}
-.big div:first-child b{color:var(--c-pink)}
+.big .stat{margin:0;display:block;font-size:clamp(48px,6vw,84px);line-height:1;color:var(--c-cyan);font-variant-numeric:tabular-nums}
+.big div:first-child .stat{color:var(--c-pink)}
 .big span{display:block;margin-top:12px;font-size:16px;color:var(--c-ink-soft);max-width:26ch}
 .cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:48px}
-.card{background:var(--c-bg);color:var(--c-ink);border-radius:var(--r-md);padding:28px}
+.card{background:var(--c-bg);color:var(--c-ink);border-radius:var(--r-md);padding:28px;display:flex;flex-direction:column;container-type:inline-size}
 .card .who{font-size:15px;color:var(--c-muted)}
-.card .bf{font-weight:700;font-size:clamp(32px,3.4vw,44px);line-height:1.1;margin-top:12px;font-variant-numeric:tabular-nums}
+.card .bf{font-weight:700;font-size:clamp(24px,13.5cqi,44px);white-space:nowrap;line-height:1.1;margin:12px 0 1em;font-variant-numeric:tabular-nums}
 .card .bf span{font-weight:300;font-size:.5em;color:var(--c-muted)}
-.card .sub{font-size:15px;color:var(--c-muted)}
-.card ul{list-style:none;margin:20px 0 0;padding:16px 0 0;border-top:1px solid var(--c-line);display:flex;gap:24px}
+.card .sub{font-size:15px;color:var(--c-muted);margin-bottom:20px}
+.card ul{list-style:none;margin:auto 0 0;padding:16px 0 0;border-top:1px solid var(--c-line);display:flex;gap:24px}
 .card li{font-size:16px;color:var(--c-muted)}
 .card li b{color:#0B7A93;font-size:20px}
 .card li b.up{color:var(--c-pink)}
@@ -146,7 +163,10 @@ a:focus-visible,.btn:focus-visible,button:focus-visible{outline:3px solid var(--
 .feature img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:var(--r-md)}
 .feature-flip img{order:2}
 .feature-num{margin:0;font-variant-numeric:tabular-nums;font-weight:600;font-size:clamp(48px,6vw,84px);line-height:1;color:var(--c-pink)}
-.feature-flip .feature-num{color:#0B7A93}
+.feature-flip .feature-num{color:var(--c-cyan)}
+.feature-solo{margin-top:48px;padding:32px 0 8px;border-top:1px solid var(--c-rule-dark)}
+.feature-solo blockquote{margin:28px 0 0;padding:0}
+.feature-solo blockquote p{font-size:clamp(19px,1.8vw,24px);font-weight:300;line-height:1.5;color:var(--c-bg)}
 .feature-sub{margin-top:12px;font-size:18px;color:var(--c-ink-soft)}
 .feature blockquote{margin:28px 0 0;padding:0}
 .feature blockquote p{font-size:clamp(19px,1.8vw,24px);font-weight:300;line-height:1.5;color:var(--c-bg);max-width:46ch}
@@ -156,10 +176,11 @@ a:focus-visible,.btn:focus-visible,button:focus-visible{outline:3px solid var(--
 .quote p{font-size:clamp(20px,1.9vw,26px);font-weight:700;line-height:1.3}
 .quote cite{display:block;margin-top:20px;font-style:normal;color:var(--c-muted);font-size:15px}
 .table-link{display:inline-block;margin-top:32px;color:var(--c-ink-soft);font-size:15px}
-.proof{width:100%;border-collapse:collapse;margin-top:24px;font-size:16px;color:var(--c-bg)}
+.proof{width:100%;border-collapse:collapse;margin-top:48px;font-size:16px;color:var(--c-bg)}
 .proof th{text-align:left;font-weight:400;font-size:15px;color:var(--c-ink-soft);padding:0 12px 12px;border-bottom:1px solid var(--c-ink-soft)}
 .proof td{padding:16px 12px;border-bottom:1px solid var(--c-rule-dark);white-space:nowrap;font-variant-numeric:tabular-nums}
 .proof td b{color:var(--c-cyan)}
+.proof small{display:none}
 .proof td .up{color:var(--c-pink)}
 
 /* steps */
@@ -170,7 +191,7 @@ a:focus-visible,.btn:focus-visible,button:focus-visible{outline:3px solid var(--
 .steps p{margin-top:8px;font-size:16px;color:var(--c-muted)}
 
 /* start here tiles */
-.start{background:var(--c-ice)}
+.start{background:linear-gradient(180deg,rgba(234,248,252,0) 0%,var(--c-ice) 22%,var(--c-ice) 62%,rgba(234,248,252,0) 100%)}
 .starts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:40px}
 .start-tile{position:relative;border-radius:var(--r-md);overflow:hidden;min-height:360px;display:flex;align-items:flex-end;text-decoration:none;background:var(--c-black)}
 .start-tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%}
@@ -241,12 +262,31 @@ a:focus-visible,.btn:focus-visible,button:focus-visible{outline:3px solid var(--
 .coach-photo img{width:100%;aspect-ratio:6/7;object-fit:cover;border-radius:var(--r-md)}
 .coach .lead{margin-top:20px}
 .coach-more{margin-top:28px}
+.talk-video{width:min(100%,300px);margin:0;position:relative;border-radius:var(--r-md);overflow:hidden;background:#0A141C;aspect-ratio:9/16}
+.talk-video video{width:100%;height:100%;display:block;object-fit:cover}
+.talk-video button{position:absolute;inset:0;width:100%;border:0;background:rgba(10,20,28,.12);cursor:pointer;display:grid;place-items:center}
+.talk-video button span{width:76px;height:76px;border-radius:50%;background:var(--c-pink);display:grid;place-items:center;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.talk-video button span::after{content:"";border-left:24px solid #fff;border-top:15px solid transparent;border-bottom:15px solid transparent;margin-left:7px}
+.talk-video button[hidden]{display:none}
+.talk-col{width:min(100%,300px)}.talk-line{margin:0 0 16px;font-weight:700;font-size:22px;line-height:1.25;color:var(--c-ink);text-wrap:balance}.talk-col .btn{width:100%;margin-top:16px}@media (max-width:640px){.talk-col{margin:0 auto}.talk-line{text-align:center}}
+.meet{padding-top:clamp(32px,4vw,48px)}
+.meet .wrap{display:grid;grid-template-columns:300px minmax(0,1fr);gap:clamp(32px,7vw,96px);align-items:center}
+.who{list-style:none;margin:20px 0 0;padding:0}
+.who li{padding:18px 0;border-top:1px solid var(--c-line,#D5DEE6)}
+.who li:first-child{border-top:0}
+.who b{display:block;font-size:21px;color:var(--c-ink)}
+.who span{display:block;margin-top:2px;color:var(--c-muted)}
+@media (max-width:640px){.meet .wrap{grid-template-columns:minmax(0,1fr)}.meet .talk-video{margin:0 auto}.who li{padding:12px 0}}
+.coach-quote{margin:24px 0 0;padding:0 0 0 18px;border-left:4px solid var(--c-pink)}
+.coach-quote p{margin:0;font-weight:700;font-size:clamp(18px,1.6vw,22px);line-height:1.4;color:var(--c-ink)}
+.coach-quote footer{margin-top:10px;font-size:15px;color:var(--c-muted)}
+.feature-win{margin-top:20px;font-weight:700;font-size:clamp(19px,1.8vw,24px);line-height:1.4;color:var(--c-bg)}
 .creds{list-style:none;margin:28px 0 0;padding:0}
 .creds li{padding:16px 0;border-top:1px solid var(--c-line)}
 .creds li:last-child{border-bottom:1px solid var(--c-line)}
 
 /* fuel */
-.fuel{background:var(--c-blush)}
+.fuel{background:linear-gradient(180deg,rgba(252,234,245,0) 0%,var(--c-blush) 140px,var(--c-blush) 60%,rgba(252,234,245,0) 100%)}
 .fuel-grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:var(--gap);align-items:center}
 .fuel-photo{border-radius:var(--r-md);overflow:hidden;max-width:440px;justify-self:end}
 .fuel-photo img{width:100%;height:auto}
@@ -271,16 +311,22 @@ a:focus-visible,.btn:focus-visible,button:focus-visible{outline:3px solid var(--
 .faq summary{cursor:pointer;list-style:none;padding:20px 40px 20px 0;font-weight:700;font-size:19px;position:relative}
 .faq summary::-webkit-details-marker{display:none}
 .faq summary::after{content:"+";position:absolute;right:0;top:12px;font-size:28px;color:var(--c-pink);transition:transform .2s ease}
-.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details[open]>summary::after{transform:rotate(45deg)}
 .faq summary:hover{color:var(--c-pink)}
 .faq summary:focus-visible{outline:3px solid var(--c-cyan);outline-offset:2px}
+.faq .more{display:block;max-width:none;border:0;background:none;padding:0;margin:20px 0 0}
+.faq .more>summary{text-align:center;padding:14px 0;color:var(--c-pink);text-decoration:underline;text-underline-offset:4px}
+.faq .more>summary::after{content:none}
+.faq .more details:first-of-type{margin-top:12px}
 .faq details p{padding:0 0 20px;color:var(--c-muted);max-width:62ch}
 
 /* apply band */
-.apply{background:var(--c-pink);color:var(--c-bg)}
+.apply{background:linear-gradient(180deg,var(--c-bg) 0,var(--c-pink) 64px,var(--c-pink) calc(100% - 64px),var(--c-bg) 100%);color:var(--c-bg)}
 .apply .wrap{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,.6fr);gap:var(--gap);align-items:center}
-.apply h2{color:var(--c-bg);font-size:clamp(40px,5.4vw,72px)}
+.apply h2{color:var(--c-bg);font-size:clamp(36px,4.6vw,64px)}
+.apply h2 span{display:block}
 .apply p{margin-top:12px;font-size:21px;font-weight:700}
+.apply .lead{color:var(--c-bg);font-size:20px;font-weight:700!important;margin-top:10px!important}
 .apply .btn{background:var(--c-black);color:var(--c-bg);justify-self:start}
 .apply .btn:hover{background:var(--c-ink)}
 
@@ -288,7 +334,7 @@ a:focus-visible,.btn:focus-visible,button:focus-visible{outline:3px solid var(--
 .foot{padding:40px 0 104px;font-size:15px;color:var(--c-muted)}
 .foot .wrap{display:flex;flex-wrap:wrap;gap:16px 48px;align-items:center;justify-content:space-between}
 .foot img{height:48px;width:auto}
-.foot nav{display:flex;gap:24px}
+.foot nav{display:flex;flex-wrap:wrap;gap:12px 24px}
 .foot a{text-decoration:none}
 .foot a:hover{color:var(--c-ink)}
 
@@ -329,10 +375,20 @@ a:focus-visible,.btn:focus-visible,button:focus-visible{outline:3px solid var(--
 }
 @media (max-width:640px){
   .tiles,.starts,.steps,.big,.cards,.calc form{grid-template-columns:minmax(0,1fr)}
-  .tiles{grid-auto-flow:column;grid-auto-columns:78%;grid-template-columns:none;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}
-  .tile{scroll-snap-align:start}
   .proof th:nth-child(2),.proof td:nth-child(2){display:none}
-  .proof td{padding:16px 8px}
+  .proof{font-size:clamp(12.5px,3.6vw,15px)}
+  .proof th{font-size:13px;padding:0 4px 10px}
+  .proof td{padding:9px 4px}
+  .proof th{padding-bottom:8px}
+  .proof{margin-top:28px}
+  .scan-head{margin-top:64px}
+  .proof th:first-child,.proof td:first-child{padding-left:0}
+  .proof th:last-child,.proof td:last-child{padding-right:0}
+  .proof small{display:block;font-size:13px;color:var(--c-ink-soft)}
+  .big{gap:0}
+  .big div{display:grid;grid-template-columns:136px minmax(0,1fr);gap:12px;align-items:center;padding:10px 0}
+  .big .stat{font-size:42px;white-space:nowrap}
+  .big span{margin-top:0}
   .start-tile{min-height:280px}
   .mbar{display:block;position:fixed;left:0;right:0;bottom:0;z-index:20;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:var(--c-bg);border-top:1px solid var(--c-line)}
   .mbar .btn{width:100%}
@@ -342,58 +398,181 @@ a:focus-visible,.btn:focus-visible,button:focus-visible{outline:3px solid var(--
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   .btn,.tile,.start-tile,.faq summary::after,.mbar{transition:none}
-  .tile:hover,.start-tile:hover{transform:none}
 }
-.talk-video{width:min(100%,300px);margin:28px auto;position:relative;border-radius:var(--r-md);overflow:hidden;background:#0A141C;aspect-ratio:9/16}
-.talk-video video{width:100%;height:100%;display:block;object-fit:cover}
-.talk-video button{position:absolute;inset:0;width:100%;border:0;background:rgba(10,20,28,.12);cursor:pointer;display:grid;place-items:center}
-.talk-video button span{width:76px;height:76px;border-radius:50%;background:var(--c-pink);display:grid;place-items:center;box-shadow:0 10px 30px rgba(0,0,0,.35)}
-.talk-video button span::after{content:"";border-left:24px solid #fff;border-top:15px solid transparent;border-bottom:15px solid transparent;margin-left:7px}
-.talk-video button[hidden]{display:none}
-</style>
-<style>
-.art{padding:clamp(40px,6vw,80px) 0 clamp(64px,9vw,112px)}
-.art .wrap{max-width:880px}
-.art article{background:#111;color:#F2F2F2;border:1px solid #333;border-radius:var(--r-md);padding:clamp(24px,5vw,56px)}
-.art h1,.art h2{color:#fff}
-.art .byline,.art figcaption{color:#A8B0B8}
-.art hr{border-top-color:#333 !important}
-.art h1{font-size:clamp(30px,4.2vw,50px);text-transform:none}
-.art .doc-title{font-size:clamp(26px,3vw,36px)}
-.art .byline{color:#A8B0B8;font-size:15px;margin-top:10px}
-.art hr{border:0;border-top:1px solid var(--c-line);margin:28px 0}
-.art h2{font-size:clamp(22px,2.4vw,30px);text-transform:none;margin:44px 0 4px}
-.art p{margin-top:18px;font-size:18px;line-height:1.7}
-.art figure{margin:28px 0 0}
-.art figure img{width:100%;border-radius:var(--r-md)}
-.art figcaption{font-size:15px;color:#A8B0B8;margin-top:8px}
-</style>
-<script type="application/ld+json">
-{
- "@context": "https://schema.org",
- "@type": "Article",
- "headline": "Doctors Told His Family to Say Goodbye. Now This Yukon Coach Helps Busy Adults Build Muscle and Lose Body Fat",
- "datePublished": "2026-12-01",
- "url": "https://amtrainingco.com/about.html",
- "image": "https://amtrainingco.com/img/share.jpg",
- "author": {"@type": "Person", "name": "Aaron Munoz", "url": "https://amtrainingco.com/about.html", "jobTitle": "Body Recomposition Coach",
-  "sameAs": ["https://www.instagram.com/aaron_munoz1/", "https://www.linkedin.com/in/aaron-munoz-29137a2a6", "https://medium.com/@amtrainingco"]},
- "publisher": {"@type": "Organization", "name": "AM Training Co.", "url": "https://amtrainingco.com/", "logo": {"@type": "ImageObject", "url": "https://amtrainingco.com/img/logo.jpg"}}
+.spine{height:260vh;position:relative;color:#fff;background:#0E1A24}
+.spine-stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:radial-gradient(60vmax 50vmax at 74% 22%,rgba(24,176,208,.5),transparent 70%),radial-gradient(50vmax 46vmax at 18% 84%,rgba(232,64,176,.3),transparent 70%),#0A141C}
+.spine-title{position:absolute;inset:0;margin:0;display:grid;grid-template-columns:1fr 1fr;column-gap:19vw;align-items:center;font-size:10.5vw;line-height:.9;letter-spacing:-.02em;white-space:nowrap;color:#fff}
+.spine-title span{display:block}.spine-title span:first-child{text-align:right}
+.spine-title i{font-style:normal;display:block}.spine-title i::after{content:" "}
+.spine-stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.spine-note{position:absolute;left:clamp(20px,4vw,56px);bottom:clamp(28px,5vh,56px);margin:0;font-weight:700;font-size:clamp(17px,1.5vw,22px);line-height:1.35;color:#EAF8FC}
+.spine.no3d{height:auto}.spine.no3d .spine-stage{position:relative;height:60vh}.spine.no3d canvas{display:none}
+@media (max-aspect-ratio:4/5){.spine{height:230vh}.spine-title{display:block;top:19%;left:20px;font-size:17.5vw;line-height:.95}.spine-title span:first-child{text-align:left}.spine-note{bottom:112px}}
+.results-note{font-size:13px;line-height:1.5;color:var(--c-ink-soft);margin-top:20px;max-width:70ch}
+@media (prefers-reduced-motion:reduce){.spine{height:auto}.spine-stage{position:relative}}
+.intro .hero h1{visibility:hidden}
+@media (max-width:640px){
+.feature{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:14px;align-items:start;margin-top:32px}
+.feature img{aspect-ratio:1/1}
+.feature-flip img{order:0}
+.feature-num{font-size:clamp(30px,8.5vw,36px)}
+.feature-sub{margin-top:6px;font-size:14px}
+.feature-win{margin-top:10px;font-size:15px;line-height:1.35}
+.feature blockquote{margin:12px 0 0}
+.feature blockquote p{font-size:15px;line-height:1.4}
 }
-</script>
+/* first phone screen */
+@media (max-width:640px){
+  .hero .wrap{display:flex;flex-direction:column}
+  .story-bar{order:1;margin:12px 0 0}
+  .promises{order:2}
+  .hero{padding-top:12px}
+  .banner-photo img{aspect-ratio:16/9;object-position:50% 17%}
+  .banner-text{padding:20px 20px 28px}
+  .hero h1{font-size:clamp(34px,10.4vw,42px)}
+  .hero .lead{margin-top:12px;font-size:17px;line-height:1.45}
+  .actions{margin-top:16px;gap:10px}
+  .actions .btn{width:100%}
+}
+/* what you get */
+.get .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:var(--gap);align-items:start}
+.get-list{list-style:none;margin:0;padding:0;border-top:4px solid var(--c-cyan)}
+.get-list li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:14px;align-items:start;padding:18px 0;border-bottom:1px solid var(--c-line);font-weight:700;font-size:19px;line-height:1.35}
+.get-list svg{width:24px;height:24px;margin-top:1px;stroke:var(--c-pink-deep);stroke-width:3;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.get-foot{margin-top:24px;font-size:17px}
+.get .btn{margin-top:16px}
+@media (max-width:960px){.get .wrap{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:640px){.get .btn{display:none}.get-list li{padding:15px 0;font-size:18px}}
+</style>
+<script>if(matchMedia('(prefers-reduced-motion:no-preference)').matches){document.documentElement.classList.add('intro');setTimeout(function(){document.documentElement.classList.remove('intro')},1500)}</script>
+<script defer src="/js/gsap.min.js"></script>
+<script defer src="/js/ScrollTrigger.min.js"></script>
+<script defer src="/js/SplitText.min.js"></script>
+<script defer src="/js/motion.js"></script>
 <style>
-/* liquid glass buttons, same look as the homepage */
-.btn{--rim:inset 0 1px 1px rgba(255,255,255,.75),inset 0 -1px 1px rgba(255,255,255,.28),inset 7px 0 12px -9px rgba(255,255,255,.7),inset -7px 0 12px -9px rgba(255,255,255,.7);position:relative;isolation:isolate;overflow:hidden;border-width:1px;-webkit-backdrop-filter:blur(10px) saturate(1.7);backdrop-filter:blur(10px) saturate(1.7);transition:background-color .2s ease,color .2s ease,transform .35s cubic-bezier(.2,1.6,.4,1),box-shadow .2s ease}
+.get .wrap{display:block}.get .h2{text-align:center}
+.how{list-style:none;margin:40px 0 0;padding:0 0 40px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.how li{position:relative;aspect-ratio:4/5;border-radius:20px;overflow:hidden;background:#0E1A24}
+.how li:nth-child(2){transform:translateY(40px)}
+.how img{width:100%;height:100%;object-fit:cover}
+.how li::after{content:"";position:absolute;inset:35% 0 0;background:linear-gradient(rgba(14,26,36,0),rgba(14,26,36,.92) 68%)}
+.how div{position:absolute;z-index:1;left:24px;right:24px;bottom:24px;color:#fff}
+.how svg{width:44px;height:44px;stroke:#fff;stroke-width:1.8;fill:none;stroke-linecap:round;stroke-linejoin:round;margin-bottom:12px}
+.how h3{color:#fff;text-transform:uppercase;font-size:24px;line-height:1.12}.how p{margin-top:8px;font-size:17px;line-height:1.4}
+.get-list{margin-top:40px;display:grid;grid-template-columns:1fr 1fr;column-gap:40px}
+.get-list .get-end{display:flex;align-items:center;justify-content:space-between;gap:16px;font-weight:400;font-size:17px;padding:10px 0}.get .get-end .btn{margin:0;flex:none;white-space:nowrap}
+@media(max-width:960px){.get-list{grid-template-columns:1fr}}
+@media(max-width:640px){.how{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin:24px -16px 0;padding:0 16px 8px;scrollbar-width:none}.how li{flex:0 0 76%;scroll-snap-align:center}.how li:nth-child(2){transform:none}.how h3{font-size:21px}.get-list{margin-top:20px}}
+.kick{text-align:center;text-transform:uppercase;font-size:15px;margin-bottom:8px}
+.how{grid-template-columns:repeat(4,minmax(0,1fr))}.how li:nth-child(3){transform:none}.how li:nth-child(2n){transform:translateY(40px)}
+.how li{aspect-ratio:auto;height:390px}.how div{left:18px;right:18px;bottom:20px}.how h3{font-size:19px}.how p{font-size:15px}
+.step-num{position:absolute;z-index:1;top:14px;left:18px;color:#fff;font-size:24px;line-height:1.2;text-shadow:0 1px 8px rgba(14,26,36,.9)}
+.how li::before{content:"";position:absolute;z-index:1;inset:0 0 auto;height:80px;background:linear-gradient(rgba(14,26,36,.6),rgba(14,26,36,0))}
+.why{list-style:none;margin:56px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}
+.why svg{width:48px;height:48px;stroke:#172B3A;stroke-width:1.7;fill:none;stroke-linecap:round;stroke-linejoin:round;margin-bottom:14px}
+.why h3{text-transform:uppercase;font-size:24px;line-height:1.15}.why p{margin-top:8px;color:var(--c-muted)}
+@media(max-width:960px){.how{grid-template-columns:1fr 1fr}.how li:nth-child(n){transform:none}}
+@media(max-width:640px){.how li{height:350px}.why{gap:12px;margin-top:28px}.why svg{width:34px;height:34px;margin-bottom:8px}.why h3{font-size:15px}.why p{font-size:13px;line-height:1.4}}
+.get .get-close{display:flex;align-items:center;justify-content:center;gap:28px;margin-top:32px;font-size:19px}.get .get-close .btn{margin:0;flex:none;white-space:nowrap}
+@media(max-width:640px){.get .get-close{margin-top:20px;font-size:17px}}
+/* spine glow: results, apply, and brighter behind the spine */
+.results{background:radial-gradient(900px 760px at 96% 6%,rgba(24,176,208,.30),transparent 70%),radial-gradient(900px 760px at 0% 40%,rgba(232,64,176,.22),transparent 70%),radial-gradient(900px 560px at 100% 62%,rgba(24,176,208,.18),transparent 70%),radial-gradient(800px 600px at 0% 100%,rgba(232,64,176,.20),transparent 70%),#0A141C}
+.apply{background:radial-gradient(760px 520px at 82% 10%,rgba(24,176,208,.45),transparent 70%),radial-gradient(700px 480px at 8% 100%,rgba(232,64,176,.34),transparent 70%),#0A141C}
+.apply .btn{background:var(--c-pink);color:#fff}.apply .btn:hover{background:#fff;color:var(--c-black)}
+@media(max-width:640px){.results{background:radial-gradient(420px 620px at 100% 4%,rgba(24,176,208,.30),transparent 70%),radial-gradient(420px 620px at 0% 42%,rgba(232,64,176,.22),transparent 70%),radial-gradient(420px 420px at 100% 58%,rgba(24,176,208,.18),transparent 70%),radial-gradient(420px 460px at 0% 100%,rgba(232,64,176,.20),transparent 70%),#0A141C}
+.apply{background:radial-gradient(380px 340px at 95% 5%,rgba(24,176,208,.45),transparent 70%),radial-gradient(380px 320px at 0% 100%,rgba(232,64,176,.34),transparent 70%),#0A141C}}
+.spine-stage{background:radial-gradient(34vmax 46vmax at 54% 46%,rgba(30,200,232,.44),transparent 72%),radial-gradient(66vmax 56vmax at 76% 20%,rgba(24,176,208,.78),transparent 72%),radial-gradient(58vmax 52vmax at 16% 86%,rgba(232,64,176,.52),transparent 72%),#0A141C}
+/* statement beside a small photo, in the gap under the price */
+.get{padding-bottom:0}.get+.start{padding-top:clamp(56px,6vw,80px)}
+.more{display:grid;grid-template-columns:240px minmax(0,1fr);gap:40px;align-items:center;max-width:900px;margin:64px auto 0}
+.more img{width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:20px}
+.more h3{font-size:clamp(28px,3.2vw,40px);text-transform:uppercase;line-height:1.08}
+.more blockquote{margin:14px 0 0}.more blockquote p{margin:0;font-size:clamp(18px,1.6vw,21px);line-height:1.5;text-wrap:pretty}
+.more figcaption{margin-top:12px;font-weight:700;color:var(--c-pink-deep)}
+@media(max-width:640px){.more{grid-template-columns:104px minmax(0,1fr);gap:16px;margin-top:40px}.more .t{display:contents}.more h3{font-size:25px}.more blockquote,.more figcaption{grid-column:1/-1;margin-top:0}}
+/* client stories side by side */
+.wins{list-style:none;margin:40px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.wins li{display:flex;flex-direction:column;border-radius:20px;overflow:hidden;background:rgba(255,255,255,.06);border:1px solid var(--c-rule-dark)}
+.wins img{width:100%;height:auto;aspect-ratio:1;object-fit:cover}
+.wins .in{padding:24px 24px 28px}
+.wins .feature-num{font-size:clamp(34px,3.3vw,46px);white-space:nowrap}
+.wins li:nth-child(2) .feature-num{color:var(--c-cyan)}
+.wins .feature-sub{margin-top:8px;font-size:16px}
+.wins .feature-win{margin-top:16px;font-size:18px}
+.wins blockquote{margin:16px 0 0}.wins blockquote p{margin:0;font-size:17px;font-weight:300;line-height:1.5;color:var(--c-bg)}
+.wins .say{justify-content:center;background:radial-gradient(420px 420px at 100% 0,rgba(24,176,208,.30),transparent 70%),radial-gradient(420px 420px at 0 100%,rgba(232,64,176,.34),transparent 70%),rgba(255,255,255,.04)}
+.wins .say blockquote{margin:0 0 28px}.wins li:nth-child(2) blockquote p{font-size:clamp(20px,1.75vw,25px);line-height:1.4}
+.wins .say blockquote p{font-size:clamp(32px,2.6vw,38px);font-weight:700;line-height:1.12;text-wrap:balance}
+@media(max-width:960px){.wins{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin:24px -16px 0;padding:0 16px 8px;scroll-padding:0 16px;scrollbar-width:none}.wins li{flex:0 0 min(80%,340px);scroll-snap-align:start}.wins .in{padding:18px 18px 22px}.wins .feature-num{font-size:34px}.wins .feature-win{font-size:16px}.wins blockquote p{font-size:15px}.wins li:nth-child(2) blockquote p{font-size:19px}.wins .say blockquote p{font-size:33px}.scan-head{margin-top:48px}}
+/* bottom: apply or call */
+.end-act{display:flex;flex-direction:column;gap:12px}
+.apply .end-act .btn{width:100%;justify-self:stretch;text-align:center;justify-content:center}
+.apply .end-act .btn-call{background:var(--c-bg);color:var(--c-ink);border-color:var(--c-cyan)}.apply .end-act .btn-call:hover{background:var(--c-ice);color:var(--c-ink)}
+.apply .end-note{margin:2px 0 0;font-size:15px;font-weight:400;text-align:center;color:var(--c-ink-soft)}
+/* what you get, the standard, meet your coach, application */
+.wyg-lead{margin:12px auto 0;max-width:44ch;text-align:center;font-size:19px;color:var(--c-muted)}
+.wyg{list-style:none;margin:28px auto 0;max-width:1000px;padding:26px 34px;display:grid;grid-template-columns:1fr 1fr;gap:14px 32px;background:var(--c-bg);border:1px solid var(--c-line);border-radius:22px}
+.wyg li{display:grid;grid-template-columns:24px minmax(0,1fr);gap:12px;align-items:center;font-size:17px;line-height:1.35}
+.wyg svg{width:24px;height:24px;fill:none;stroke:var(--c-pink);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.get{padding-bottom:clamp(56px,6vw,88px)}
+.std{border-radius:28px;padding:clamp(28px,5vw,64px);color:var(--c-bg);display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:36px clamp(32px,5vw,72px);align-items:center;background:radial-gradient(620px 460px at 100% 0,rgba(24,176,208,.34),transparent 70%),radial-gradient(620px 460px at 0 100%,rgba(232,64,176,.30),transparent 70%),#0A141C}
+.std .std-k{margin:0;color:var(--c-bg);font-size:clamp(17px,1.6vw,21px);line-height:1.3;letter-spacing:.02em}
+.std-big{margin:14px 0 0;color:var(--c-pink);font-weight:700;text-transform:uppercase;font-size:clamp(36px,4.6vw,62px);line-height:1.05}
+.std-lead{margin:0 0 8px;font-weight:700;text-transform:uppercase;font-size:clamp(22px,2vw,28px);color:var(--c-bg)}
+.std ul{list-style:none;margin:0;padding:0}.std li{padding:13px 0;border-top:1px solid var(--c-rule-dark);font-size:19px;font-weight:700}.std li span{font-weight:300;color:var(--c-ink-soft)}
+.std blockquote{grid-column:1/-1;margin:0;padding:28px 0 0;border-top:2px solid var(--c-cyan)}.std blockquote p{margin:0;font-size:clamp(19px,1.9vw,25px);line-height:1.45;font-weight:600}
+.meet .meet-top{display:block;margin-bottom:clamp(40px,5vw,64px)}.meet-top .h2{text-align:center}
+.results+.standard{padding-top:clamp(56px,6vw,96px)}.application .h2{text-align:center}.application{padding-bottom:clamp(40px,4vw,56px)}
+.end-macro{padding:8px 0;text-align:center;font-weight:700;font-size:16px;color:var(--c-bg);text-decoration:underline;text-underline-offset:4px}
+/* closing call to action */
+.apply .end{display:block;text-align:center}.apply .end h2{margin:0;font-size:clamp(28px,4.6vw,64px)}.apply .end h2 span{white-space:nowrap}
+.apply .end-lead{margin:20px auto 0;font-size:clamp(19px,1.7vw,23px);font-weight:400;line-height:1.5;color:var(--c-ink-soft)}.end-lead span{display:block;text-wrap:balance}
+.apply .end .end-act{display:grid;grid-template-columns:1fr 1fr;gap:14px;max-width:580px;margin:30px auto 0}
+.apply .end-no{margin:28px 0 0;font-size:20px;font-weight:700;text-transform:uppercase;color:#F26CC4}
+.apply .end-tag{margin:10px 0 14px;font-size:15px;font-weight:400;text-transform:uppercase;letter-spacing:.03em;color:var(--c-ink-soft)}
+@media(max-width:640px){.apply .end .end-act{grid-template-columns:1fr}}
+@media(max-width:800px){.wyg{grid-template-columns:1fr;padding:24px 20px;gap:16px}.wyg li{font-size:17px}.std{grid-template-columns:1fr;gap:28px;border-radius:24px}}
+</style><style>
+/* moving dark gradient behind the dark sections (js/gradient.min.js); the plain gradient shows until it loads, or if it can't */
+.banner{background:#0E1A24 linear-gradient(135deg,#4A1540 0%,#6B2163 38%,#33305F 70%,#0E2A3A 100%)}
+.banner::before,.banner::after{display:none}
+.sg{position:absolute;inset:0;z-index:-1;pointer-events:none}
+.sg>div{position:sticky;top:0;height:100%;max-height:100vh;max-height:100lvh;opacity:0;transition:opacity 1s ease}
+.sg>.on{opacity:.62}.banner .sg>.on{opacity:1}
+.results,.spine-stage,.apply,.std{background:#0A141C linear-gradient(135deg,#2A1230 0%,#43193F 38%,#22213F 70%,#0C1E2A 100%)}
+.results,.apply,.std{position:relative;isolation:isolate}.std{overflow:clip}
+/* a hair under solid: fully opaque fixed bars make Chromium trim the bottom of canvases that pass under it */
+.nav,.mbar{background:rgba(255,255,255,.996)}
+/* brighter brand pink and cyan so text reads on the purple */
+.results,.std{--c-pink:#FF9ADB;--c-cyan:#6FE3F5}.apply .end-no{color:#FF9ADB}.results .btn-primary{background:#E840B0}.results .btn-primary:hover{background:var(--c-pink-deep)}
+.banner h1,.hero .banner .lead,.banner .apply-time,.banner .g-rating{color:#fff}
+.hero .banner h1 span{color:#FF9ADB}
+/* liquid glass: buttons and client result boxes. Plain CSS so it stays live over the moving gradient */
+.btn,.wins li{--rim:inset 0 1px 1px rgba(255,255,255,.75),inset 0 -1px 1px rgba(255,255,255,.28),inset 7px 0 12px -9px rgba(255,255,255,.7),inset -7px 0 12px -9px rgba(255,255,255,.7)}
+.btn{position:relative;isolation:isolate;overflow:hidden;border-width:1px;-webkit-backdrop-filter:blur(10px) saturate(1.7);backdrop-filter:blur(10px) saturate(1.7);transition:background-color .2s ease,color .2s ease,transform .35s cubic-bezier(.2,1.6,.4,1),box-shadow .2s ease}
 .btn::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;pointer-events:none;background:radial-gradient(90px 60px at var(--gx,24%) var(--gy,0%),rgba(255,255,255,.26),transparent 72%),linear-gradient(180deg,rgba(255,255,255,.2) 0,transparent 42%,transparent 78%,rgba(255,255,255,.12) 100%)}
-.btn-primary{background:rgba(196,30,138,.95);color:#fff;border-color:rgba(255,190,232,.55);box-shadow:var(--rim),0 10px 24px -10px rgba(196,44,147,.65);text-shadow:0 1px 2px rgba(90,8,62,.45)}
-.btn-primary:hover{background:rgba(172,24,120,.96);color:#fff}
-.btn-line,.nav .btn-guide{background:rgba(214,241,248,.5);color:var(--c-ink);border-color:rgba(24,176,208,.6);box-shadow:var(--rim),0 10px 24px -12px rgba(23,43,58,.4)}
-.btn-line:hover,.nav .btn-guide:hover{background:rgba(190,234,245,.75);color:var(--c-ink)}
+.btn-primary,.results .btn-primary,.apply .end-act .btn:not(.btn-call){background:rgba(200,32,142,.86);color:#fff;border-color:rgba(255,190,232,.55);box-shadow:var(--rim),0 10px 24px -10px rgba(196,44,147,.65);text-shadow:0 1px 2px rgba(90,8,62,.45)}
+.btn-primary:hover,.results .btn-primary:hover,.apply .end-act .btn:not(.btn-call):hover{background:rgba(178,26,126,.9);color:#fff}
+.nav .btn-primary,.mbar .btn-primary,.get .btn-primary,.gp .btn-primary{background:rgba(196,30,138,.95)}
+.btn-call,.btn-line,.nav .btn-guide{background:rgba(214,241,248,.5);color:var(--c-ink);border-color:rgba(24,176,208,.6);box-shadow:var(--rim),0 10px 24px -12px rgba(23,43,58,.4)}
+.btn-call:hover,.btn-line:hover,.nav .btn-guide:hover{background:rgba(190,234,245,.75);color:var(--c-ink)}
+.banner .btn-call,.apply .end-act .btn-call{background:rgba(255,255,255,.13);color:#fff;border-color:rgba(255,255,255,.42);box-shadow:var(--rim),0 12px 26px -12px rgba(0,0,0,.6);text-shadow:0 1px 2px rgba(0,0,0,.35)}
+.banner .btn-call:hover,.apply .end-act .btn-call:hover{background:rgba(255,255,255,.22);color:#fff}
 .btn:active,.btn-primary:active{transform:scale(.965)}
 @media (hover:hover){.btn:hover{transform:scale(1.03)}.btn:active{transform:scale(.97)}}
+.wins li{position:relative;border-color:rgba(255,255,255,.3);background:linear-gradient(155deg,rgba(255,255,255,.2) 0,rgba(255,255,255,.07) 38%,rgba(255,255,255,.05) 70%,rgba(255,255,255,.14) 100%);-webkit-backdrop-filter:blur(18px) saturate(1.25);backdrop-filter:blur(18px) saturate(1.25);box-shadow:0 26px 50px -26px rgba(0,0,0,.75)}
+.wins li::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;box-shadow:var(--rim),inset 0 0 26px rgba(255,255,255,.08)}
+/* Bethany: no photo, so the quote fills the box like a poster */
+.wins .say{justify-content:flex-start}
+.wins .say blockquote{flex:1;display:flex;flex-direction:column;justify-content:center;margin:0;padding:28px 24px;background:radial-gradient(90% 60% at 100% 0,rgba(24,176,208,.75),transparent 72%),radial-gradient(110% 65% at 0 100%,rgba(232,64,176,.72),transparent 74%),#2B1B4A}
+.wins .say blockquote::before{content:"";width:76px;height:54px;margin-bottom:26px;background:#FF9ADB;clip-path:polygon(16% 0,46% 0,34% 100%,0 100%,16% 0,70% 0,54% 100%,88% 100%,100% 0,70% 0)}
+.wins .say blockquote p{font-size:clamp(40px,3.7vw,50px);line-height:1.08;text-wrap:initial;text-shadow:0 2px 12px rgba(20,8,40,.45)}
+@media(max-width:960px){.wins .say blockquote{padding:24px 18px}.wins .say blockquote p{font-size:38px}}
 @media (prefers-reduced-motion:reduce){.btn,.btn:hover,.btn:active{transition:none;transform:none}}
-@media (prefers-reduced-transparency:reduce){.btn{-webkit-backdrop-filter:none;backdrop-filter:none}.btn-primary{background:#C42C93}.btn-line,.nav .btn-guide{background:#EAF8FC}}
+@media (prefers-reduced-transparency:reduce){.btn,.wins li{-webkit-backdrop-filter:none;backdrop-filter:none}.btn-primary,.results .btn-primary,.apply .end-act .btn:not(.btn-call){background:#C42C93}.btn-call,.btn-line,.nav .btn-guide{background:#EAF8FC}.banner .btn-call,.apply .end-act .btn-call{background:#4A3558}.wins li{background:#3A2444}}
 </style>
+<link rel="stylesheet" href="css/dark.css">
+<link rel="stylesheet" href="css/story.css">
 </head>
 <body>
 
@@ -401,7 +580,7 @@ a:focus-visible,.btn:focus-visible,button:focus-visible{outline:3px solid var(--
 
 <header class="nav">
   <div class="wrap">
-    <a class="brand" href="/"><img src="img/logo.webp" alt="AM Training Co." width="61" height="44"></a>
+    <a class="brand" href="/"><img src="img/logo-dark.webp" alt="AM Training Co." width="61" height="44"></a>
     <nav class="nav-links" aria-label="Main">
       <a href="about.html">Your coach</a>
       <a href="/#results">Results</a>
@@ -415,51 +594,100 @@ a:focus-visible,.btn:focus-visible,button:focus-visible{outline:3px solid var(--
   </div>
 </header>
 
-<main class="art">
-  <div class="wrap"><article>
-    <p class="doc-title">AM Training Co – Press Release Article</p>
-    <p class="byline">Dec 1, 2026 · Aaron Munoz</p>
-    <hr>
-    <h1>Doctors Told His Family to Say Goodbye. Now This Yukon Coach Helps Busy Adults Build Muscle and Lose Body Fat</h1>
-    <p><b>YUKON, Okla.</b> – In December 2016, Aaron Munoz was thrown from a truck that flipped multiple times. He broke his neck, skull, jaw, collarbone, sternum and four ribs, suffered a traumatic brain injury and a collapsed lung, and lost six pints of blood. His heart stopped. Doctors put him in a medically induced coma and called his family in to say goodbye. His spine was crushed, damaging his spinal cord, and surgeons performed a spinal fusion from his collarbone to the middle of his back, with metal rods, plates and 14 screws holding it together.</p>
-    <p>He survived. When doctors laid out everything he would never be able to do, he had a choice: sit there and complain, or get up and do something about it. He got up. Today Munoz is the founder of <b>AM Training Co</b>, a Yukon-based coaching business that helps busy adults build muscle and lower their body fat percentage at the same time, an approach known as body recomposition. He coaches clients online, with no contracts.</p>
-    <p>"I got a second chance, and I never take that for granted," said Munoz. "I shouldn't be here. I want to help and teach as many people as I can with the time I've got, and I don't just hand people a plan. I teach them why it works, so they keep the results for life."</p>
-    <h2>Learning to connect to his muscles again</h2>
-        <div class="talk-video">
-            <video id="talk-video" poster="img/story-video.webp" preload="none" playsinline width="720" height="1280" aria-label="Aaron talks about learning to move again after his wreck"><source src="img/story-video.mp4" type="video/mp4"></video>
-            <button type="button" id="talk-play" aria-label="Play Aaron's video"><span></span></button>
-          </div>
-    <p>Surviving was only the start. The damage to his spinal cord threw off his proprioception, the body's built-in sense of where it is and how it's moving, which depends on signals passing between the muscles, the spinal cord and the brain. For Munoz, that meant he couldn't connect to a lot of his muscles. Rebuilding those connections, one rep at a time, became the hardest part of building muscle again.</p>
-    <p>"I kept trying to explain it to people, but I couldn't find the right words," said Munoz. "I had to rebuild those connections, and I think that was the hardest part of building muscle in my body. A lot of people haven't gone through it, so I literally had to figure it out myself. I could explain it, but people didn't know how to help."</p>
-    <p>He finally found the words while studying for his next certification, NASM's Physique and Bodybuilding Coach. Research shows that resistance training increases activation of the motor neurons that drive the muscles and can even build new connections in the spinal cord, the same process Munoz had been working through on his own for years. He is still fixing things his injuries threw off today.</p>
-    <p>"If I'd had a personal trainer with that knowledge when I was building my body back, it would've helped me out so much," he said. "I thought that's what personal training was about, but I found out a lot of trainers didn't know how to help. That's another reason I wanted to become a personal trainer."</p>
-    <h2>From the gym floor to his own business</h2>
-    <p>Before starting AM Training Co in September 2025, Munoz built his name as a personal trainer at Crunch Fitness in Yukon. He was named Personal Trainer of the Month five times in a single year, and two of his clients won the gym's transformation challenge within his first three months there.</p>
-    <p>He holds certifications from the National Academy of Sports Medicine (NASM) as a Certified Personal Trainer (CPT), Corrective Exercise Specialist (CES) and Certified Nutrition Coach (CNC).</p>
-    <h2>Coaching built around the "why"</h2>
-    <p>AM Training Co's online coaching is designed for people who don't have hours to spend in the gym or figuring out what to eat. Clients apply online, get a plan built around their goal, schedule and training history, and log their workouts in the ABC Trainerize app.</p>
-    <p>Every Sunday, clients complete a weekly check-in. At the end of each month, Munoz reviews all of their data and sends a full monthly review with an action plan for the month ahead. The focus is on teaching clients how training and nutrition actually work, so they're not dependent on a coach forever.</p>
-    <h2>Testimonials</h2>
-    <p>Client Tom G. says he is "down 30 pounds and increased muscle mass, strength and confidence" since working with Munoz.</p>
-    <p>Another client, Amanda, says her favorite milestone so far was buckling her airplane seat belt on a vacation flight and finding extra room to spare, and thanked Munoz for "sticking it out on this journey with me."</p>
-    <p>Mark Gardner, who was at the hospital that night, put it this way: "This is why we call you Superman! I love how you help people. I truly feel that is why you are still here. When the doctor told me that night to say my goodbyes, I looked at him and thought he doesn't know Aaron Munoz!"</p>
-    <h2>Training around old injuries</h2>
-    <p>Because of his own recovery, Munoz has a soft spot for people who think an old injury means their best days in the gym are behind them. His free guide, <i>Build Muscle With an Old Injury</i>, covers five rules he trains by, including putting form first and learning to feel the muscle work. The guide and a free macro calculator are available at amtrainingco.com.</p>
-    <h2>About AM Training Co</h2>
-    <p>AM Training Co is an online body recomposition coaching business based in Yukon, Oklahoma, founded by NASM-certified trainer Aaron Munoz in 2025. It helps busy adults build muscle, lose body fat and protect their joints through personalized coaching, weekly check-ins and monthly progress reviews, with no contracts.</p>
-    <p><b>Media contact</b><br>Aaron Munoz, Founder<br>AM Training Co<br>Yukon, OK 73099<br>aaron@amtrainingco.com<br>https://amtrainingco.com</p>
-    <h2>Photos</h2>
-    <figure><img src="img/story-icu.webp" alt="Aaron Munoz in the ICU on a ventilator after the crash" width="800" height="1422"><figcaption><i>Aaron Munoz in the ICU in December 2016, in a medically induced coma after the crash.</i></figcaption></figure>
-    <figure><img src="img/story-truck.webp" alt="The truck after the rollover, roof crushed" loading="lazy" width="800" height="450"><figcaption><i>The truck Munoz was thrown from after it flipped multiple times.</i></figcaption></figure>
-    <figure><img src="img/story-wakeup.webp" alt="Aaron Munoz and Mark Gardner in the hospital, thumbs up" loading="lazy" width="800" height="1067"><figcaption><i>Munoz and Mark Gardner in the hospital, right after Munoz woke up from his coma.</i></figcaption></figure>
-    <figure><img src="img/story-suit.webp" alt="Aaron Munoz today" loading="lazy" width="800" height="1067"><figcaption><i>Aaron Munoz today, founder of AM Training Co in Yukon, Oklahoma.</i></figcaption></figure>
-  </article></div>
-</main>
-<script>(function(){var v=document.getElementById('talk-video'),b=document.getElementById('talk-play');b.addEventListener('click',function(){b.hidden=true;v.controls=true;v.play()})})();</script>
+<main id="top">
+  <section class="hero"><div class="wrap"><div class="banner"><div class="sg" aria-hidden="true"><div></div></div>
+    <div class="banner-text">
+      <h1>Doctors told my family <span>to say goodbye.</span></h1>
+      <p class="lead">I was thrown from this truck when it flipped multiple times. I shouldn’t be here. This is how I got back up, and why I coach.</p>
+      <div class="actions"><a class="btn btn-primary" href="https://forms.gle/NFUPkJZfpTfDT59e7">Apply for coaching</a><a class="btn btn-call" href="https://calendar.app.google/Uz3MCDGrcxEpje1r5" target="_blank" rel="noopener">Book a free call</a></div>
+    </div>
+    <div class="banner-photo"><img src="img/story-truck.webp" alt="The white pickup truck after the rollover, roof crushed and covered with a blue tarp" width="800" height="450"><p class="cap">The truck, after the wreck</p></div>
+  </div></div></section>
 
+  <section class="story"><div class="wrap">
+    <div class="txt">
+      <h2 class="h2">My heart stopped.</h2>
+      <p class="say-big">I broke my neck, skull, jaw, collarbone, sternum and four ribs.</p>
+      <p>I had a traumatic brain injury and a collapsed lung, and I lost six pints of blood. My spine was crushed, and it damaged my spinal cord.</p>
+      <p>Doctors put me in a medically induced coma and called my family in to say goodbye.</p>
+    </div>
+    <figure class="pic tall"><img src="img/story-icu.webp" alt="Aaron in the ICU on a ventilator after the wreck" loading="lazy" width="675" height="1200" style="object-position:50% 40%"><figcaption class="cap">In the ICU, in a medically induced coma</figcaption></figure>
+  </div></section>
+
+  <section class="story flip deep"><div class="wrap">
+    <div class="txt">
+      <h2 class="h2">Then I woke up.</h2>
+      <p>Mark Gardner was at the hospital the night of the wreck. The doctor told him to say his goodbyes too.</p>
+      <blockquote class="q"><p>“When the doctor told me that night to say my goodbyes, I looked at him and thought he doesn’t know Aaron Munoz!”</p><footer>Mark Gardner</footer></blockquote>
+    </div>
+    <figure class="pic tall"><img src="img/story-wakeup.webp" alt="Aaron in a neck brace and Mark Gardner in the hospital, both giving a thumbs up" loading="lazy" width="800" height="1067"><figcaption class="cap">Mark and me, right after I woke up from the coma</figcaption></figure>
+  </div></section>
+
+  <section class="spine" id="spine">
+    <div class="spine-stage">
+      <h2 class="spine-title" aria-label="Rods in my spine."><span data-word aria-hidden="true"><i>Rods</i><i>in my</i></span><span data-word aria-hidden="true">spine.</span></h2>
+      <canvas role="img" aria-label="3D model of a spine with two rods, metal plates and 14 screws, based on Aaron's X-rays"></canvas>
+      <p class="spine-note" data-word>2 rods. 14 screws.<br>Still lifting.</p>
+      <div class="sg" aria-hidden="true"><div></div></div><!-- keep after the spine canvas: spine.min.js uses the first canvas here -->
+    </div>
+  </section>
+
+  <section class="story deep"><div class="wrap">
+    <div class="txt">
+      <h2 class="h2">I had a choice.</h2>
+      <p>Surgeons fused my spine from my collarbone to the middle of my back. Then doctors laid out everything I would never be able to do.</p>
+      <p class="say-big">I could sit there and complain, or get up and do something about it.</p>
+      <p class="say-big">I got up.</p>
+    </div>
+    <div class="pair"><figure class="pic"><img class="xray" src="img/story-rods.webp" alt="X-ray of the metal rods and screws in Aaron's spine" loading="lazy" width="700" height="1197"><figcaption class="cap">What holds my spine together</figcaption></figure><figure class="pic"><img src="img/story-today.webp" alt="Aaron's muscular back today" loading="lazy" width="612" height="1200"><figcaption class="cap">What I built around it</figcaption></figure></div>
+  </div></section>
+
+  <section class="story flip"><div class="wrap">
+    <div class="txt">
+      <h2 class="h2">I had to learn to feel my muscles again.</h2>
+      <p>The damage to my spinal cord meant I couldn’t connect to a lot of my muscles. I had to rebuild those connections one rep at a time. That was the hardest part of building muscle again.</p>
+      <p>I tried to explain it to people, but they didn’t know how to help. So I had to figure it out myself. I’m still fixing things my injuries threw off today.</p>
+      <blockquote class="q"><p>“If I’d had a personal trainer with that knowledge when I was building my body back, it would’ve helped me out so much.”</p></blockquote>
+    </div>
+    <div class="pic"><div class="talk-video"><video id="talk-video" poster="img/story-video.webp" preload="none" playsinline width="720" height="1280" aria-label="Aaron talks about learning to move again after his wreck"><source src="img/story-video.mp4" type="video/mp4"></video><button type="button" id="talk-play" aria-label="Play Aaron's video"><span></span></button></div></div>
+  </div></section>
+
+  <section class="story solo deep"><div class="wrap"><div class="txt">
+      <h2 class="h2">So I became that trainer.</h2>
+      <p>I started as a personal trainer at Crunch Fitness in Yukon, Oklahoma. In September 2025, I opened AM Training Co.</p>
+      <ul class="wins3"><li class="glass"><b>5x</b><span>Personal Trainer of the Month in a single year at Crunch</span></li><li class="glass"><b>2</b><span>clients won the gym’s transformation challenge in my first three months there</span></li><li class="glass"><b>3</b><span>NASM certifications: personal training, corrective exercise and nutrition</span></li></ul>
+  </div></div></section>
+
+  <section class="why-i"><div class="sg" aria-hidden="true"><div></div></div><div class="wrap">
+    <p>“I got a second chance, and I never take that for granted.”</p>
+    <p>“I want to help and teach as many people as I can with the time I’ve got, and I don’t just hand people a plan. I teach them why it works, so they keep the results for life.”</p>
+  </div></section>
+
+  <section class="story"><div class="wrap">
+    <div class="txt">
+      <h2 class="h2">Now it’s your turn.</h2>
+      <p class="say-big">An old injury doesn’t mean your best days in the gym are behind you.</p>
+      <p>I coach busy adults online to build muscle and lose body fat at the same time. You get a plan built around your goal, your schedule and your training history.</p>
+      <p>You check in with me every Sunday. At the end of each month, I review all of your data and send you an action plan for the next one.</p>
+    </div>
+    <figure class="pic tall"><img src="img/story-suit.webp" alt="Aaron today in a gray suit" loading="lazy" width="800" height="1067" style="object-position:50% 30%"><figcaption class="cap">Today, founder of AM Training Co.</figcaption></figure>
+  </div></section>
+
+  <section class="section apply" id="apply"><div class="sg" aria-hidden="true"><div></div></div>
+    <div class="wrap end">
+      <h2><span>Your next chapter</span> <span>starts here.</span></h2>
+      <p class="end-lead"><span>Stop guessing. Start training with intention.</span> <span>Let’s build something.</span></p>
+      <div class="end-act"><a class="btn" href="https://forms.gle/NFUPkJZfpTfDT59e7">Apply for coaching</a><a class="btn btn-call" href="https://calendar.app.google/Uz3MCDGrcxEpje1r5" target="_blank" rel="noopener">Book a free call</a></div>
+      <p class="end-no">No contracts. Just results.</p>
+      <p class="end-tag">AM Training Co. | Train with purpose.</p>
+      <a class="end-macro" href="/macros">Get your free macros</a>
+    </div>
+  </section>
+  <p class="press" style="margin:0">Writing about Aaron? <a href="press.html">Read the press release</a></p>
+</main>
 <footer class="foot">
   <div class="wrap">
-    <img src="img/logo.webp" alt="AM Training Co." width="67" height="48">
+    <img src="img/logo-dark.webp" alt="AM Training Co." width="67" height="48">
     <p>Online coaching worldwide. In person near Yukon, Oklahoma.</p>
     <nav aria-label="Footer">
       <a href="https://www.instagram.com/aaron_munoz1/">Instagram</a>
@@ -487,5 +715,16 @@ window.addEventListener('scroll',t,{passive:true});t()})();</script>
 /* Glass highlight follows the mouse across a button */
 if(matchMedia('(hover:hover)').matches)document.addEventListener('pointermove',function(e){var b=e.target.closest&&e.target.closest('.btn');if(!b)return;var r=b.getBoundingClientRect();b.style.setProperty('--gx',e.clientX-r.left+'px');b.style.setProperty('--gy',e.clientY-r.top+'px')},{passive:true});
 </script>
+<script>
+/* Load the 3D spine only when the visitor starts scrolling toward it */
+(function(){var s=document.getElementById('spine');if(!s||!('IntersectionObserver' in window)){if(s)s.classList.add('no3d');return}
+var o=new IntersectionObserver(function(e){if(!e[0].isIntersecting)return;o.disconnect();import('/js/spine.min.js?v=2').catch(function(){s.classList.add('no3d')})},{rootMargin:'600px'});o.observe(s)})();
+</script>
+<script>
+/* Hero gradient: loads after the page, skipped for reduced motion and data saver */
+addEventListener('load',function(){var c=navigator.connection;if(matchMedia('(prefers-reduced-motion:reduce)').matches||(c&&c.saveData))return;
+setTimeout(function(){var s=document.createElement('script');s.src='/js/gradient.min.js?v=2';document.body.appendChild(s)},300)});
+</script>
+<script>(function(){var v=document.getElementById('talk-video'),b=document.getElementById('talk-play');if(!v)return;b.addEventListener('click',function(){b.hidden=true;v.controls=true;v.play()})})();</script>
 </body>
 </html>
