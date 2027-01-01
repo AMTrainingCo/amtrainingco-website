@@ -744,11 +744,28 @@ a:focus-visible,.btn:focus-visible,button:focus-visible{outline:3px solid var(--
 .results,.spine-stage,.apply,.std{background:#0A141C linear-gradient(135deg,#2A1230 0%,#43193F 38%,#22213F 70%,#0C1E2A 100%)}
 .results,.apply,.std{position:relative;isolation:isolate}.std{overflow:clip}
 /* a hair under solid: fully opaque fixed bars make Chromium trim the bottom of canvases that pass under it */
-.nav,.mbar{background:rgba(255,255,255,.99)}
+.nav,.mbar{background:rgba(255,255,255,.996)}
 /* brighter brand pink and cyan so text reads on the purple */
 .results,.std{--c-pink:#FF9ADB;--c-cyan:#6FE3F5}.apply .end-no{color:#FF9ADB}.results .btn-primary{background:#E840B0}.results .btn-primary:hover{background:var(--c-pink-deep)}
 .banner h1,.hero .banner .lead,.banner .apply-time,.banner .g-rating{color:#fff}
 .hero .banner h1 span{color:#FF9ADB}
+/* liquid glass: buttons and client result boxes. Plain CSS so it stays live over the moving gradient */
+.btn,.wins li{--rim:inset 0 1px 1px rgba(255,255,255,.75),inset 0 -1px 1px rgba(255,255,255,.28),inset 7px 0 12px -9px rgba(255,255,255,.7),inset -7px 0 12px -9px rgba(255,255,255,.7)}
+.btn{position:relative;isolation:isolate;overflow:hidden;border-width:1px;-webkit-backdrop-filter:blur(10px) saturate(1.7);backdrop-filter:blur(10px) saturate(1.7);transition:background-color .2s ease,color .2s ease,transform .35s cubic-bezier(.2,1.6,.4,1),box-shadow .2s ease}
+.btn::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;pointer-events:none;background:radial-gradient(90px 60px at var(--gx,24%) var(--gy,0%),rgba(255,255,255,.26),transparent 72%),linear-gradient(180deg,rgba(255,255,255,.2) 0,transparent 42%,transparent 78%,rgba(255,255,255,.12) 100%)}
+.btn-primary,.results .btn-primary,.apply .end-act .btn:not(.btn-call){background:rgba(200,32,142,.86);color:#fff;border-color:rgba(255,190,232,.55);box-shadow:var(--rim),0 10px 24px -10px rgba(196,44,147,.65);text-shadow:0 1px 2px rgba(90,8,62,.45)}
+.btn-primary:hover,.results .btn-primary:hover,.apply .end-act .btn:not(.btn-call):hover{background:rgba(178,26,126,.9);color:#fff}
+.nav .btn-primary,.mbar .btn-primary,.get .btn-primary,.gp .btn-primary{background:rgba(196,30,138,.95)}
+.btn-call,.btn-line,.nav .btn-guide{background:rgba(214,241,248,.5);color:var(--c-ink);border-color:rgba(24,176,208,.6);box-shadow:var(--rim),0 10px 24px -12px rgba(23,43,58,.4)}
+.btn-call:hover,.btn-line:hover,.nav .btn-guide:hover{background:rgba(190,234,245,.75);color:var(--c-ink)}
+.banner .btn-call,.apply .end-act .btn-call{background:rgba(255,255,255,.13);color:#fff;border-color:rgba(255,255,255,.42);box-shadow:var(--rim),0 12px 26px -12px rgba(0,0,0,.6);text-shadow:0 1px 2px rgba(0,0,0,.35)}
+.banner .btn-call:hover,.apply .end-act .btn-call:hover{background:rgba(255,255,255,.22);color:#fff}
+.btn:active,.btn-primary:active{transform:scale(.965)}
+@media (hover:hover){.btn:hover{transform:scale(1.03)}.btn:active{transform:scale(.97)}}
+.wins li{position:relative;border-color:rgba(255,255,255,.3);background:linear-gradient(155deg,rgba(255,255,255,.2) 0,rgba(255,255,255,.07) 38%,rgba(255,255,255,.05) 70%,rgba(255,255,255,.14) 100%);-webkit-backdrop-filter:blur(18px) saturate(1.25);backdrop-filter:blur(18px) saturate(1.25);box-shadow:0 26px 50px -26px rgba(0,0,0,.75)}
+.wins li::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;box-shadow:var(--rim),inset 0 0 26px rgba(255,255,255,.08)}
+@media (prefers-reduced-motion:reduce){.btn,.btn:hover,.btn:active{transition:none;transform:none}}
+@media (prefers-reduced-transparency:reduce){.btn,.wins li{-webkit-backdrop-filter:none;backdrop-filter:none}.btn-primary,.results .btn-primary,.apply .end-act .btn:not(.btn-call){background:#C42C93}.btn-call,.btn-line,.nav .btn-guide{background:#EAF8FC}.banner .btn-call,.apply .end-act .btn-call{background:#4A3558}.wins li{background:#3A2444}}
 </style>
 </head>
 <body>
@@ -1149,6 +1166,10 @@ var o=new IntersectionObserver(function(e){if(!e[0].isIntersecting)return;o.disc
 /* Hero gradient: loads after the page, skipped for reduced motion and data saver */
 addEventListener('load',function(){var c=navigator.connection;if(matchMedia('(prefers-reduced-motion:reduce)').matches||(c&&c.saveData))return;
 setTimeout(function(){var s=document.createElement('script');s.src='/js/gradient.min.js?v=2';document.body.appendChild(s)},300)});
+</script>
+<script>
+/* Glass highlight follows the mouse across a button */
+if(matchMedia('(hover:hover)').matches)document.addEventListener('pointermove',function(e){var b=e.target.closest&&e.target.closest('.btn');if(!b)return;var r=b.getBoundingClientRect();b.style.setProperty('--gx',e.clientX-r.left+'px');b.style.setProperty('--gy',e.clientY-r.top+'px')},{passive:true});
 </script>
 </body>
 </html>
