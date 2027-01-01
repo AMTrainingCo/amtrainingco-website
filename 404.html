@@ -30,6 +30,19 @@ a.btn{display:inline-block;padding:14px 26px;border-radius:999px;font-weight:700
 .ghost{border:2px solid #172B3A;color:#172B3A}
 .ghost:hover{background:#EAF8FC}
 </style>
+<style>
+/* liquid glass buttons, same look as the homepage */
+.btn{--rim:inset 0 1px 1px rgba(255,255,255,.75),inset 0 -1px 1px rgba(255,255,255,.28),inset 7px 0 12px -9px rgba(255,255,255,.7),inset -7px 0 12px -9px rgba(255,255,255,.7);position:relative;isolation:isolate;overflow:hidden;border-width:1px;-webkit-backdrop-filter:blur(10px) saturate(1.7);backdrop-filter:blur(10px) saturate(1.7);transition:background-color .2s ease,color .2s ease,transform .35s cubic-bezier(.2,1.6,.4,1),box-shadow .2s ease}
+.btn::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;pointer-events:none;background:radial-gradient(90px 60px at var(--gx,24%) var(--gy,0%),rgba(255,255,255,.26),transparent 72%),linear-gradient(180deg,rgba(255,255,255,.2) 0,transparent 42%,transparent 78%,rgba(255,255,255,.12) 100%)}
+.btn.primary{background:rgba(196,30,138,.95);color:#fff;border-color:rgba(255,190,232,.55);box-shadow:var(--rim),0 10px 24px -10px rgba(196,44,147,.65);text-shadow:0 1px 2px rgba(90,8,62,.45)}
+.btn.primary:hover{background:rgba(172,24,120,.96);color:#fff}
+.btn.ghost{background:rgba(214,241,248,.5);color:#172B3A;border-color:rgba(24,176,208,.6);box-shadow:var(--rim),0 10px 24px -12px rgba(23,43,58,.4)}
+.btn.ghost:hover{background:rgba(190,234,245,.75);color:#172B3A}
+.btn:active,.btn.primary:active{transform:scale(.965)}
+@media (hover:hover){.btn:hover{transform:scale(1.03)}.btn:active{transform:scale(.97)}}
+@media (prefers-reduced-motion:reduce){.btn,.btn:hover,.btn:active{transition:none;transform:none}}
+@media (prefers-reduced-transparency:reduce){.btn{-webkit-backdrop-filter:none;backdrop-filter:none}.btn.primary{background:#C42C93}.btn.ghost{background:#EAF8FC}}
+</style>
 </head>
 <body>
 <main>
@@ -42,5 +55,9 @@ a.btn{display:inline-block;padding:14px 26px;border-radius:999px;font-weight:700
     <a class="btn ghost" href="/">Back to home</a>
   </div>
 </main>
+<script>
+/* Glass highlight follows the mouse across a button */
+if(matchMedia('(hover:hover)').matches)document.addEventListener('pointermove',function(e){var b=e.target.closest&&e.target.closest('.btn');if(!b)return;var r=b.getBoundingClientRect();b.style.setProperty('--gx',e.clientX-r.left+'px');b.style.setProperty('--gy',e.clientY-r.top+'px')},{passive:true});
+</script>
 </body>
 </html>
