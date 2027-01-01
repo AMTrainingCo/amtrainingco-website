@@ -29,3 +29,6 @@ body{background:#0A131D;color:#fff}
 .btn-call,.btn-line,.nav .btn-guide{--rim:inset 0 1px 1px rgba(255,255,255,.55),inset 0 -1px 1px rgba(255,255,255,.18)}
 .banner .sg>.on{opacity:.66}
 .hero .story-bar-go{color:#FF9ADB}
+
+/* Desktop: photo on the left, words on the right, so the face looks toward the headline */
+@media(min-width:961px){.hero .banner-photo{grid-column:1;grid-row:1}.hero .banner-text{grid-column:2;grid-row:1}}
