@@ -43,10 +43,17 @@ a.btn{display:inline-block;padding:14px 26px;border-radius:999px;font-weight:700
 @media (prefers-reduced-motion:reduce){.btn,.btn:hover,.btn:active{transition:none;transform:none}}
 @media (prefers-reduced-transparency:reduce){.btn{-webkit-backdrop-filter:none;backdrop-filter:none}.btn.primary{background:#C42C93}.btn.ghost{background:#EAF8FC}}
 </style>
+<style>
+/* dark glass, same as the homepage */
+html{background:#0A131D}body{background:#0A141C linear-gradient(135deg,#2A1230 0%,#43193F 38%,#22213F 70%,#0C1E2A 100%);color:#fff}
+main{padding:clamp(32px,6vw,56px);border:1px solid rgba(255,255,255,.24);border-radius:26px;background:linear-gradient(155deg,rgba(255,255,255,.16),rgba(255,255,255,.05) 45%,rgba(255,255,255,.1));box-shadow:inset 0 1px 1px rgba(255,255,255,.5),0 34px 64px -34px #000}
+img{margin:0 auto 20px;border-radius:0}.code{color:#6FE3F5}p{color:#D5DEE7}
+.btn.ghost,.btn.ghost:hover{background:rgba(255,255,255,.13);color:#fff;border-color:rgba(255,255,255,.42)}.btn.ghost:hover{background:rgba(255,255,255,.22)}
+</style>
 </head>
 <body>
 <main>
-  <img src="/img/logo.webp" alt="AM Training Co. logo" width="120" height="120">
+  <img src="/img/logo-dark.webp" alt="AM Training Co. logo" width="120" height="86">
   <p class="code">404</p>
   <h1>This page doesn't exist.</h1>
   <p>The link may be old or mistyped. Grab your free macros instead, or head back to the homepage.</p>
