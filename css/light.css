@@ -25,3 +25,4 @@ body{background:radial-gradient(60vmax 50vmax at 0 12%,rgba(24,176,208,.34),tran
 @media(max-width:640px){.fuel{padding:32px 0 56px}.fuel-grid{padding:26px 20px}}
 @media (prefers-reduced-transparency:reduce){.nav,.mbar{background:#0A131D}.calc form,.result,.fuel-grid,.offer,.pick{background:#fff}}
 .lifts.calc .result,.pane .result{background:linear-gradient(155deg,rgba(255,255,255,.9) 0,rgba(255,255,255,.66) 45%,rgba(255,255,255,.8) 100%)!important}
+.foot nav{display:flex;flex-wrap:wrap;gap:12px 24px;min-width:0}.foot .wrap>*{min-width:0;max-width:100%}
