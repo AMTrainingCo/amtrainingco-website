@@ -734,7 +734,16 @@ a:focus-visible,.btn:focus-visible,button:focus-visible{outline:3px solid var(--
 .apply .end-tag{margin:10px 0 14px;font-size:15px;font-weight:400;text-transform:uppercase;letter-spacing:.03em;color:var(--c-ink-soft)}
 @media(max-width:640px){.apply .end .end-act{grid-template-columns:1fr}}
 @media(max-width:800px){.wyg{grid-template-columns:1fr;padding:24px 20px;gap:16px}.wyg li{font-size:17px}.std{grid-template-columns:1fr;gap:28px;border-radius:24px}}
-</style></head>
+</style><style>
+/* moving dark gradient behind the hero (js/gradient.min.js); the plain gradient shows until it loads, or if it can't */
+.banner{background:#0E1A24 linear-gradient(135deg,#4A1540 0%,#6B2163 38%,#33305F 70%,#0E2A3A 100%)}
+.banner::before,.banner::after{display:none}
+#sg{position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:0;transition:opacity 1s ease}
+#sg.on{opacity:1}
+.banner h1,.hero .banner .lead,.banner .apply-time,.banner .g-rating{color:#fff}
+.hero .banner h1 span{color:#FF9ADB}
+</style>
+</head>
 <body>
 <a class="skip" href="#top">Skip to content</a>
 
@@ -760,7 +769,7 @@ a:focus-visible,.btn:focus-visible,button:focus-visible{outline:3px solid var(--
   <section class="hero">
     <div class="wrap">
       <a class="story-bar" href="about.html"><span class="story-bar-k">About your coach</span><span class="story-bar-t">Doctors told my family to say goodbye. Now I help people build muscle and come back stronger.</span><span class="story-bar-go">Read my story &rarr;</span></a>
-      <div class="banner">
+      <div class="banner"><div id="sg" aria-hidden="true"></div>
         <div class="banner-text">
           <h1>Build muscle. <span>Lose fat.</span> Same time.</h1>
           <p class="lead">I coach people who were told what they can’t do, and want to build muscle anyway.</p>
@@ -1127,6 +1136,11 @@ a:focus-visible,.btn:focus-visible,button:focus-visible{outline:3px solid var(--
 /* Load the 3D spine only when the visitor starts scrolling toward it */
 (function(){var s=document.getElementById('spine');if(!s||!('IntersectionObserver' in window)){if(s)s.classList.add('no3d');return}
 var o=new IntersectionObserver(function(e){if(!e[0].isIntersecting)return;o.disconnect();import('/js/spine.min.js?v=2').catch(function(){s.classList.add('no3d')})},{rootMargin:'600px'});o.observe(s)})();
+</script>
+<script>
+/* Hero gradient: loads after the page, skipped for reduced motion and data saver */
+addEventListener('load',function(){var c=navigator.connection;if(matchMedia('(prefers-reduced-motion:reduce)').matches||(c&&c.saveData))return;
+setTimeout(function(){var s=document.createElement('script');s.src='/js/gradient.min.js?v=1';document.body.appendChild(s)},300)});
 </script>
 </body>
 </html>
