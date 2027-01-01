@@ -735,11 +735,18 @@ a:focus-visible,.btn:focus-visible,button:focus-visible{outline:3px solid var(--
 @media(max-width:640px){.apply .end .end-act{grid-template-columns:1fr}}
 @media(max-width:800px){.wyg{grid-template-columns:1fr;padding:24px 20px;gap:16px}.wyg li{font-size:17px}.std{grid-template-columns:1fr;gap:28px;border-radius:24px}}
 </style><style>
-/* moving dark gradient behind the hero (js/gradient.min.js); the plain gradient shows until it loads, or if it can't */
+/* moving dark gradient behind the dark sections (js/gradient.min.js); the plain gradient shows until it loads, or if it can't */
 .banner{background:#0E1A24 linear-gradient(135deg,#4A1540 0%,#6B2163 38%,#33305F 70%,#0E2A3A 100%)}
 .banner::before,.banner::after{display:none}
-#sg{position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:0;transition:opacity 1s ease}
-#sg.on{opacity:1}
+.sg{position:absolute;inset:0;z-index:-1;pointer-events:none}
+.sg>div{position:sticky;top:0;height:100%;max-height:100vh;max-height:100lvh;opacity:0;transition:opacity 1s ease}
+.sg>.on{opacity:.62}.banner .sg>.on{opacity:1}
+.results,.spine-stage,.apply,.std{background:#0A141C linear-gradient(135deg,#2A1230 0%,#43193F 38%,#22213F 70%,#0C1E2A 100%)}
+.results,.apply,.std{position:relative;isolation:isolate}.std{overflow:clip}
+/* a hair under solid: fully opaque fixed bars make Chromium trim the bottom of canvases that pass under it */
+.nav,.mbar{background:rgba(255,255,255,.99)}
+/* brighter brand pink and cyan so text reads on the purple */
+.results,.std{--c-pink:#FF9ADB;--c-cyan:#6FE3F5}.apply .end-no{color:#FF9ADB}.results .btn-primary{background:#E840B0}.results .btn-primary:hover{background:var(--c-pink-deep)}
 .banner h1,.hero .banner .lead,.banner .apply-time,.banner .g-rating{color:#fff}
 .hero .banner h1 span{color:#FF9ADB}
 </style>
@@ -769,7 +776,7 @@ a:focus-visible,.btn:focus-visible,button:focus-visible{outline:3px solid var(--
   <section class="hero">
     <div class="wrap">
       <a class="story-bar" href="about.html"><span class="story-bar-k">About your coach</span><span class="story-bar-t">Doctors told my family to say goodbye. Now I help people build muscle and come back stronger.</span><span class="story-bar-go">Read my story &rarr;</span></a>
-      <div class="banner"><div id="sg" aria-hidden="true"></div>
+      <div class="banner"><div class="sg" aria-hidden="true"><div></div></div>
         <div class="banner-text">
           <h1>Build muscle. <span>Lose fat.</span> Same time.</h1>
           <p class="lead">I coach people who were told what they can’t do, and want to build muscle anyway.</p>
@@ -801,7 +808,7 @@ a:focus-visible,.btn:focus-visible,button:focus-visible{outline:3px solid var(--
     </div>
   </section>
 
-  <section class="section results" id="results">
+  <section class="section results" id="results"><div class="sg" aria-hidden="true"><div></div></div>
     <div class="wrap">
       <h2 class="h2">Real clients. Real results.</h2>
       <ul class="wins" tabindex="0" aria-label="Client stories">
@@ -831,7 +838,7 @@ a:focus-visible,.btn:focus-visible,button:focus-visible{outline:3px solid var(--
   </section>
 
   <section class="section standard" id="standard">
-    <div class="wrap"><div class="std">
+    <div class="wrap"><div class="std"><div class="sg" aria-hidden="true"><div></div></div>
       <div><h2 class="std-k">The AM Training Co. Standard</h2><p class="std-big">We don’t chase reps. We build results.</p></div>
       <div><p class="std-lead">Lead by example.</p>
       <ul><li>Actions <span>over words.</span></li><li>Education <span>over dependency.</span></li><li>Purpose <span>over ego.</span></li><li>Progress <span>over perfection.</span></li></ul></div>
@@ -866,6 +873,7 @@ a:focus-visible,.btn:focus-visible,button:focus-visible{outline:3px solid var(--
       <h2 class="spine-title" aria-label="Rods in my spine."><span data-word aria-hidden="true"><i>Rods</i><i>in my</i></span><span data-word aria-hidden="true">spine.</span></h2>
       <canvas role="img" aria-label="3D model of a spine with two rods, metal plates and 14 screws, based on Aaron's X-rays"></canvas>
       <p class="spine-note" data-word>2 rods. 14 screws.<br>Still lifting.</p>
+      <div class="sg" aria-hidden="true"><div></div></div><!-- keep after the spine canvas: spine.min.js uses the first canvas here -->
     </div>
   </section>
 
@@ -915,7 +923,7 @@ a:focus-visible,.btn:focus-visible,button:focus-visible{outline:3px solid var(--
     </div>
   </section>
 
-  <section class="section apply" id="apply">
+  <section class="section apply" id="apply"><div class="sg" aria-hidden="true"><div></div></div>
     <div class="wrap end">
       <h2><span>Your next chapter</span> <span>starts here.</span></h2>
       <p class="end-lead"><span>Stop guessing. Start training with intention.</span> <span>Let’s build something.</span></p>
@@ -1140,7 +1148,7 @@ var o=new IntersectionObserver(function(e){if(!e[0].isIntersecting)return;o.disc
 <script>
 /* Hero gradient: loads after the page, skipped for reduced motion and data saver */
 addEventListener('load',function(){var c=navigator.connection;if(matchMedia('(prefers-reduced-motion:reduce)').matches||(c&&c.saveData))return;
-setTimeout(function(){var s=document.createElement('script');s.src='/js/gradient.min.js?v=1';document.body.appendChild(s)},300)});
+setTimeout(function(){var s=document.createElement('script');s.src='/js/gradient.min.js?v=2';document.body.appendChild(s)},300)});
 </script>
 </body>
 </html>
