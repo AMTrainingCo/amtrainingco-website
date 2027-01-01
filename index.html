@@ -764,6 +764,12 @@ a:focus-visible,.btn:focus-visible,button:focus-visible{outline:3px solid var(--
 @media (hover:hover){.btn:hover{transform:scale(1.03)}.btn:active{transform:scale(.97)}}
 .wins li{position:relative;border-color:rgba(255,255,255,.3);background:linear-gradient(155deg,rgba(255,255,255,.2) 0,rgba(255,255,255,.07) 38%,rgba(255,255,255,.05) 70%,rgba(255,255,255,.14) 100%);-webkit-backdrop-filter:blur(18px) saturate(1.25);backdrop-filter:blur(18px) saturate(1.25);box-shadow:0 26px 50px -26px rgba(0,0,0,.75)}
 .wins li::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;box-shadow:var(--rim),inset 0 0 26px rgba(255,255,255,.08)}
+/* Bethany: no photo, so the quote fills the box like a poster */
+.wins .say{justify-content:flex-start}
+.wins .say blockquote{flex:1;display:flex;flex-direction:column;justify-content:center;margin:0;padding:28px 24px;background:radial-gradient(90% 60% at 100% 0,rgba(24,176,208,.75),transparent 72%),radial-gradient(110% 65% at 0 100%,rgba(232,64,176,.72),transparent 74%),#2B1B4A}
+.wins .say blockquote::before{content:"";width:76px;height:54px;margin-bottom:26px;background:#FF9ADB;clip-path:polygon(16% 0,46% 0,34% 100%,0 100%,16% 0,70% 0,54% 100%,88% 100%,100% 0,70% 0)}
+.wins .say blockquote p{font-size:clamp(40px,3.7vw,50px);line-height:1.08;text-wrap:initial;text-shadow:0 2px 12px rgba(20,8,40,.45)}
+@media(max-width:960px){.wins .say blockquote{padding:24px 18px}.wins .say blockquote p{font-size:38px}}
 @media (prefers-reduced-motion:reduce){.btn,.btn:hover,.btn:active{transition:none;transform:none}}
 @media (prefers-reduced-transparency:reduce){.btn,.wins li{-webkit-backdrop-filter:none;backdrop-filter:none}.btn-primary,.results .btn-primary,.apply .end-act .btn:not(.btn-call){background:#C42C93}.btn-call,.btn-line,.nav .btn-guide{background:#EAF8FC}.banner .btn-call,.apply .end-act .btn-call{background:#4A3558}.wins li{background:#3A2444}}
 </style>
@@ -831,7 +837,7 @@ a:focus-visible,.btn:focus-visible,button:focus-visible{outline:3px solid var(--
       <ul class="wins" tabindex="0" aria-label="Client stories">
         <li><img src="img/client-1.webp" alt="Amanda before and after: about 300 lb at the start, 102.8 lb lighter a year later" loading="lazy" width="1000" height="1000"><div class="in"><h3 class="feature-num">102.8 lb down</h3><p class="feature-sub">Amanda, in one year</p><p class="feature-win">Her favorite milestone: buckling her airplane seat belt with room to spare.</p><blockquote><p>“Working with my personal trainer Aaron has been a game changer. He’s helped me with form, technique, training plans, accountability, and motivation. And he’s celebrated every single win with me, big or small.”</p></blockquote></div></li>
         <li><img src="img/client-2.webp" alt="Tom before and after: leaner and more muscular" loading="lazy" width="1000" height="1000"><div class="in"><h3 class="feature-num">30 lb down</h3><p class="feature-sub">Tom, client for 1 year</p><blockquote><p>“I’m down 30 pounds and increased muscle mass, strength and confidence. Highly recommend.”</p></blockquote></div></li>
-        <li class="say"><div class="in"><blockquote><p>“50 pounds down and still dropping!”</p></blockquote><h3 class="feature-num">50 lb down</h3><p class="feature-sub">Bethany, AM Training Co client</p></div></li>
+        <li class="say"><blockquote><p>“50 pounds down and still dropping!”</p></blockquote><div class="in"><h3 class="feature-num">50 lb down</h3><p class="feature-sub">Bethany, AM Training Co client</p></div></li>
       </ul>
       <p class="results-note">Results shown are from individual clients and are not typical or guaranteed. Individual results vary based on starting point, genetics, consistency, health, and other factors. Client results are shared with permission.</p>
       <h3 class="scan-head">InBody scan results</h3>
@@ -1000,7 +1006,12 @@ a:focus-visible,.btn:focus-visible,button:focus-visible{outline:3px solid var(--
 
 <script>
 (function(){var b=document.getElementById('copy-code');if(!b)return;b.addEventListener('click',function(){var t='AMTRAINING10';var done=function(){b.textContent='Copied';setTimeout(function(){b.textContent='Copy code'},2000)};if(navigator.clipboard){navigator.clipboard.writeText(t).then(done,function(){})}else{done()}})})();
-(function(){var m=document.querySelector('.mbar');if(!m)return;function t(){m.classList.toggle('on',window.scrollY>700)}window.addEventListener('scroll',t,{passive:true});t()})();
+(function(){var m=document.querySelector('.mbar');if(!m)return;var near=new Set(),a=m.querySelector('a');
+/* the bar steps aside while another Apply button in the page is on screen */
+function t(){m.classList.toggle('on',window.scrollY>700&&!near.size)}
+if('IntersectionObserver' in window){var o=new IntersectionObserver(function(e){e.forEach(function(x){near[x.isIntersecting?'add':'delete'](x.target)});t()},{rootMargin:'-72px 0px 0px 0px'});
+document.querySelectorAll('main a.btn').forEach(function(b){if(b.href===a.href)o.observe(b)})}
+window.addEventListener('scroll',t,{passive:true});t()})();
 (function(){
   /* auto-advance: jump to the next box once a field is complete; only on typing, never on delete, so going back to edit works */
   var order=['age','weight','ft','in'];
